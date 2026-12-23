@@ -1,0 +1,27 @@
+# Step 1 env (faces): the packages gen_faces_sets.py uses, at the versions in the cluster's fluxtest/env (= a2 + bitsandbytes)
+torch==2.5.1
+torchvision==0.20.1
+diffusers==0.38.0
+transformers==4.49.0
+accelerate==1.14.0
+huggingface_hub==0.36.2
+tokenizers==0.21.0
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf==7.35.1
+bitsandbytes==0.46.1
+peft==0.17.1
+insightface==1.0.1
+onnxruntime-gpu==1.19.2
+onnx==1.22.0
+numpy==1.26.4
+opencv-python==4.8.1.78
+pillow==12.3.0
+scikit-image==0.22.0
+scipy==1.8.1
+easydict==1.11
+matplotlib==3.5.3
+prettytable==3.18.0
+requests==2.34.2
+tqdm==4.68.4
+regex==2026.7.10

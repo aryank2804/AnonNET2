@@ -1,0 +1,16 @@
+#!/bin/sh
+# Not conda. gen_faces_sets.py runs FaceXFormer with
+#   conda run --no-capture-output -n facex python facex_batch.py ...
+# Inside the image the facex env is /opt/envs/facex, so this file turns exactly that call into
+#   /opt/envs/facex/bin/python facex_batch.py ...
+# and refuses anything else, so gen_faces_sets.py itself needs no change.
+# ANONNET2_DRIVER_LIBS: set by anonymize under Apptainer only (the NVIDIA driver folder); under Docker it is empty.
+if [ "$1" = run ] && [ "$2" = --no-capture-output ] && [ "$3" = -n ] && [ "$4" = facex ] && [ "$5" = python ]; then
+  shift 5
+  if [ -n "${ANONNET2_DRIVER_LIBS:-}" ]; then
+    exec env -u PYTHONPATH LD_LIBRARY_PATH="$ANONNET2_DRIVER_LIBS" /opt/envs/facex/bin/python "$@"
+  fi
+  exec env -u LD_LIBRARY_PATH -u PYTHONPATH /opt/envs/facex/bin/python "$@"
+fi
+echo "conda stand-in: unexpected call: conda $*" >&2
+exit 2
