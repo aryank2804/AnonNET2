@@ -1,0 +1,3025 @@
+{
+ "rules": {
+  "seed": 42,
+  "target": 150,
+  "min_frames_with_face": 73,
+  "min_face_w": 64,
+  "min_iou": 0.3,
+  "cut_corr": 0.5,
+  "max_faces_per_frame": 1,
+  "talking_head_like": {
+   "speaking_over": 0.5,
+   "head_move_at_most": 0.5,
+   "bg_motion_at_most": 1.0
+  }
+ },
+ "checked": {
+  "more than one face": 117,
+  "ok": 150,
+  "talking-head-like": 143,
+  "face too small": 21,
+  "target face in too few frames": 1
+ },
+ "clips": [
+  {
+   "id": "ava__053oq2xB3oU__1645350_20",
+   "speaking": 0.19,
+   "head_move": 0.13,
+   "bg_motion": 0.02,
+   "source_video": "053oq2xB3oU.mkv",
+   "track": "053oq2xB3oU_1620_1680:20",
+   "start_s": 1645.35,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 94,
+   "face_h_px": 134,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__1j20qq1JyX4__1020015_1",
+   "speaking": 0.5,
+   "head_move": 0.08,
+   "bg_motion": 0.0,
+   "source_video": "1j20qq1JyX4.mp4",
+   "track": "1j20qq1JyX4_1020_1080:1",
+   "start_s": 1020.015,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    600,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 249,
+   "face_h_px": 363,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2DUITARAsWQ__1613565_48",
+   "speaking": 0.0,
+   "head_move": 0.16,
+   "bg_motion": 0.07,
+   "source_video": "2DUITARAsWQ.mp4",
+   "track": "2DUITARAsWQ_1560_1620:48",
+   "start_s": 1613.565,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 143,
+   "face_h_px": 199,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2qQs3Y9OJX0__1603850_26",
+   "speaking": 0.3,
+   "head_move": 0.15,
+   "bg_motion": 0.02,
+   "source_video": "2qQs3Y9OJX0.mkv",
+   "track": "2qQs3Y9OJX0_1560_1620:26",
+   "start_s": 1603.85,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 72,
+   "face_h_px": 94,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__4ZpjKfu6Cl8__1456410_16",
+   "speaking": 0.42,
+   "head_move": 0.43,
+   "bg_motion": 0.44,
+   "source_video": "4ZpjKfu6Cl8.mkv",
+   "track": "4ZpjKfu6Cl8_1440_1500:16",
+   "start_s": 1456.41,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    620
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 129,
+   "face_h_px": 152,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__5milLu-6bWI__1058740_40",
+   "speaking": 0.0,
+   "head_move": 0.06,
+   "bg_motion": 0.07,
+   "source_video": "5milLu-6bWI.mp4",
+   "track": "5milLu-6bWI_1020_1080:40",
+   "start_s": 1058.74,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    788,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 123,
+   "face_h_px": 185,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__7YpF6DntOYw__1512875_8",
+   "speaking": 0.0,
+   "head_move": 0.27,
+   "bg_motion": 0.05,
+   "source_video": "7YpF6DntOYw.mkv",
+   "track": "7YpF6DntOYw_1500_1560:8",
+   "start_s": 1512.875,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 255,
+   "face_h_px": 316,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__8nO5FFbIAog__1669700_13",
+   "speaking": 0.89,
+   "head_move": 0.27,
+   "bg_motion": 5.43,
+   "source_video": "8nO5FFbIAog.webm",
+   "track": "8nO5FFbIAog_1620_1680:13",
+   "start_s": 1669.7,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 154,
+   "face_h_px": 216,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__BCiuXAuCKAU__1387365_2",
+   "speaking": 0.3,
+   "head_move": 0.38,
+   "bg_motion": 0.12,
+   "source_video": "BCiuXAuCKAU.mp4",
+   "track": "BCiuXAuCKAU_1380_1440:2",
+   "start_s": 1387.365,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 181,
+   "face_h_px": 188,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__C25wkwAMB-w__1315835_48",
+   "speaking": 0.0,
+   "head_move": 0.01,
+   "bg_motion": 0.0,
+   "source_video": "C25wkwAMB-w.mkv",
+   "track": "C25wkwAMB-w_1260_1320:48",
+   "start_s": 1315.835,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 583,
+   "face_h_px": 704,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HKjR70GCRPE__1070730_19",
+   "speaking": 0.09,
+   "head_move": 0.57,
+   "bg_motion": 0.01,
+   "source_video": "HKjR70GCRPE.mp4",
+   "track": "HKjR70GCRPE_1020_1080:19",
+   "start_s": 1070.73,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 178,
+   "face_h_px": 244,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HV0H6oc4Kvs__1062495_19",
+   "speaking": 0.76,
+   "head_move": 0.28,
+   "bg_motion": 1.35,
+   "source_video": "HV0H6oc4Kvs.mkv",
+   "track": "HV0H6oc4Kvs_1020_1080:19",
+   "start_s": 1062.495,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    346
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 124,
+   "face_h_px": 177,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IKdBLciu_-A__1129540_40",
+   "speaking": 0.28,
+   "head_move": 0.26,
+   "bg_motion": 0.08,
+   "source_video": "IKdBLciu_-A.mp4",
+   "track": "IKdBLciu_-A_1080_1140:40",
+   "start_s": 1129.54,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 83,
+   "face_h_px": 112,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IzvOYVMltkI__1783775_30",
+   "speaking": 0.33,
+   "head_move": 0.49,
+   "bg_motion": 0.03,
+   "source_video": "IzvOYVMltkI.mp4",
+   "track": "IzvOYVMltkI_1740_1800:30",
+   "start_s": 1783.775,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 124,
+   "face_h_px": 195,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__JNb4nWexD0I__1371510_57",
+   "speaking": 0.0,
+   "head_move": 1.16,
+   "bg_motion": 0.93,
+   "source_video": "JNb4nWexD0I.mkv",
+   "track": "JNb4nWexD0I_1320_1380:57",
+   "start_s": 1371.51,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 133,
+   "face_h_px": 160,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__KHHgQ_Pe4cI__1175350_40",
+   "speaking": 0.0,
+   "head_move": 0.22,
+   "bg_motion": 0.0,
+   "source_video": "KHHgQ_Pe4cI.mkv",
+   "track": "KHHgQ_Pe4cI_1140_1200:40",
+   "start_s": 1175.35,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 367,
+   "face_h_px": 486,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__LgBQlW6OTr0__1764595_22",
+   "speaking": 0.38,
+   "head_move": 0.8,
+   "bg_motion": 0.16,
+   "source_video": "LgBQlW6OTr0.mp4",
+   "track": "LgBQlW6OTr0_1740_1800:22",
+   "start_s": 1764.595,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 161,
+   "face_h_px": 236,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__P60OxWahxBQ__1532095_25",
+   "speaking": 0.0,
+   "head_move": 0.03,
+   "bg_motion": 0.0,
+   "source_video": "P60OxWahxBQ.mkv",
+   "track": "P60OxWahxBQ_1500_1560:25",
+   "start_s": 1532.095,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 895,
+   "face_h_px": 1235,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__PmElx9ZVByw__1537660_26",
+   "speaking": 0.16,
+   "head_move": 0.32,
+   "bg_motion": 0.03,
+   "source_video": "PmElx9ZVByw.mp4",
+   "track": "PmElx9ZVByw_1500_1560:26",
+   "start_s": 1537.66,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 182,
+   "face_h_px": 261,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__UrsCy6qIGoo__1632360_6",
+   "speaking": 0.55,
+   "head_move": 0.98,
+   "bg_motion": 0.03,
+   "source_video": "UrsCy6qIGoo.mkv",
+   "track": "UrsCy6qIGoo_1620_1680:6",
+   "start_s": 1632.36,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 118,
+   "face_h_px": 147,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava___7oWZq_s_Sk__1626235_5",
+   "speaking": 0.13,
+   "head_move": 0.1,
+   "bg_motion": 0.03,
+   "source_video": "_7oWZq_s_Sk.mkv",
+   "track": "_7oWZq_s_Sk_1620_1680:5",
+   "start_s": 1626.235,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 121,
+   "face_h_px": 179,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__a5mEmM6w_ks__1092730_12",
+   "speaking": 0.3,
+   "head_move": 0.26,
+   "bg_motion": 0.02,
+   "source_video": "a5mEmM6w_ks.mkv",
+   "track": "a5mEmM6w_ks_1080_1140:12",
+   "start_s": 1092.73,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 119,
+   "face_h_px": 169,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__ax3q-RkVIt4__1030880_6",
+   "speaking": 0.7,
+   "head_move": 0.53,
+   "bg_motion": 0.22,
+   "source_video": "ax3q-RkVIt4.mp4",
+   "track": "ax3q-RkVIt4_1020_1080:6",
+   "start_s": 1030.88,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 68,
+   "face_h_px": 91,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__g1wyIcLPbq0__1242455_26",
+   "speaking": 0.62,
+   "head_move": 0.7,
+   "bg_motion": 0.37,
+   "source_video": "g1wyIcLPbq0.mp4",
+   "track": "g1wyIcLPbq0_1200_1260:26",
+   "start_s": 1242.455,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    622,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 125,
+   "face_h_px": 167,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__j5jmjhGBW44__1157310_22",
+   "speaking": 0.0,
+   "head_move": 0.28,
+   "bg_motion": 0.0,
+   "source_video": "j5jmjhGBW44.mkv",
+   "track": "j5jmjhGBW44_1140_1200:22",
+   "start_s": 1157.31,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    468
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 159,
+   "face_h_px": 219,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__kMy-6RtoOVU__1455415_15",
+   "speaking": 0.43,
+   "head_move": 0.16,
+   "bg_motion": 0.0,
+   "source_video": "kMy-6RtoOVU.mkv",
+   "track": "kMy-6RtoOVU_1440_1500:15",
+   "start_s": 1455.415,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 408,
+   "face_h_px": 624,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__qrkff49p4E4__1434680_21",
+   "speaking": 0.0,
+   "head_move": 0.09,
+   "bg_motion": 0.18,
+   "source_video": "qrkff49p4E4.mp4",
+   "track": "qrkff49p4E4_1380_1440:21",
+   "start_s": 1434.68,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 138,
+   "face_h_px": 183,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__rJKeqfTlAeY__910955_6",
+   "speaking": 0.23,
+   "head_move": 0.25,
+   "bg_motion": 0.31,
+   "source_video": "rJKeqfTlAeY.mkv",
+   "track": "rJKeqfTlAeY_0900_0960:6",
+   "start_s": 910.955,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 278,
+   "face_h_px": 385,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__xJmRNZVDDCY__990420_12",
+   "speaking": 0.0,
+   "head_move": 0.04,
+   "bg_motion": 0.0,
+   "source_video": "xJmRNZVDDCY.mkv",
+   "track": "xJmRNZVDDCY_0960_1020:12",
+   "start_s": 990.42,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 920,
+   "face_h_px": 1150,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__yn9WN9lsHRE__1742455_11",
+   "speaking": 0.85,
+   "head_move": 0.61,
+   "bg_motion": 0.58,
+   "source_video": "yn9WN9lsHRE.mkv",
+   "track": "yn9WN9lsHRE_1740_1800:11",
+   "start_s": 1742.455,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 115,
+   "face_h_px": 149,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__z-fsLpGHq6o__1052075_24",
+   "speaking": 0.0,
+   "head_move": 0.13,
+   "bg_motion": 0.04,
+   "source_video": "z-fsLpGHq6o.mkv",
+   "track": "z-fsLpGHq6o_1020_1080:24",
+   "start_s": 1052.075,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 228,
+   "face_h_px": 358,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zC5Fh2tTS1U__1414570_12",
+   "speaking": 0.43,
+   "head_move": 0.24,
+   "bg_motion": 0.02,
+   "source_video": "zC5Fh2tTS1U.mp4",
+   "track": "zC5Fh2tTS1U_1380_1440:12",
+   "start_s": 1414.57,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 163,
+   "face_h_px": 178,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zR725veL-DI__1591155_33",
+   "speaking": 0.39,
+   "head_move": 0.17,
+   "bg_motion": 0.03,
+   "source_video": "zR725veL-DI.mkv",
+   "track": "zR725veL-DI_1560_1620:33",
+   "start_s": 1591.155,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 439,
+   "face_h_px": 615,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__053oq2xB3oU__1651755_25",
+   "speaking": 0.0,
+   "head_move": 0.14,
+   "bg_motion": 0.23,
+   "source_video": "053oq2xB3oU.mkv",
+   "track": "053oq2xB3oU_1620_1680:25",
+   "start_s": 1651.755,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 81,
+   "face_h_px": 110,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__1j20qq1JyX4__1146435_9",
+   "speaking": 0.0,
+   "head_move": 0.25,
+   "bg_motion": 0.37,
+   "source_video": "1j20qq1JyX4.mp4",
+   "track": "1j20qq1JyX4_1140_1200:9",
+   "start_s": 1146.435,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    600,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 152,
+   "face_h_px": 199,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2DUITARAsWQ__1315515_18",
+   "speaking": 0.17,
+   "head_move": 0.01,
+   "bg_motion": 0.0,
+   "source_video": "2DUITARAsWQ.mp4",
+   "track": "2DUITARAsWQ_1260_1320:18",
+   "start_s": 1315.515,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 334,
+   "face_h_px": 414,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2qQs3Y9OJX0__1415620_58",
+   "speaking": 0.3,
+   "head_move": 0.2,
+   "bg_motion": 0.0,
+   "source_video": "2qQs3Y9OJX0.mkv",
+   "track": "2qQs3Y9OJX0_1380_1440:58",
+   "start_s": 1415.62,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 148,
+   "face_h_px": 191,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__4ZpjKfu6Cl8__1370850_40",
+   "speaking": 0.0,
+   "head_move": 0.18,
+   "bg_motion": 0.02,
+   "source_video": "4ZpjKfu6Cl8.mkv",
+   "track": "4ZpjKfu6Cl8_1320_1380:40",
+   "start_s": 1370.85,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    620
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 122,
+   "face_h_px": 169,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__5milLu-6bWI__1371740_60",
+   "speaking": 0.85,
+   "head_move": 0.43,
+   "bg_motion": 1.46,
+   "source_video": "5milLu-6bWI.mp4",
+   "track": "5milLu-6bWI_1320_1380:60",
+   "start_s": 1371.74,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    788,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 162,
+   "face_h_px": 189,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__7YpF6DntOYw__1426500_42",
+   "speaking": 0.57,
+   "head_move": 0.86,
+   "bg_motion": 0.06,
+   "source_video": "7YpF6DntOYw.mkv",
+   "track": "7YpF6DntOYw_1380_1440:42",
+   "start_s": 1426.5,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 128,
+   "face_h_px": 153,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__8nO5FFbIAog__995590_19",
+   "speaking": 0.0,
+   "head_move": 0.83,
+   "bg_motion": 0.01,
+   "source_video": "8nO5FFbIAog.webm",
+   "track": "8nO5FFbIAog_0960_1020:19",
+   "start_s": 995.59,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 155,
+   "face_h_px": 213,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__BCiuXAuCKAU__1176015_21",
+   "speaking": 0.41,
+   "head_move": 0.11,
+   "bg_motion": 0.23,
+   "source_video": "BCiuXAuCKAU.mp4",
+   "track": "BCiuXAuCKAU_1140_1200:21",
+   "start_s": 1176.015,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 418,
+   "face_h_px": 447,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__C25wkwAMB-w__1061350_32",
+   "speaking": 0.24,
+   "head_move": 0.06,
+   "bg_motion": 0.0,
+   "source_video": "C25wkwAMB-w.mkv",
+   "track": "C25wkwAMB-w_1020_1080:32",
+   "start_s": 1061.35,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 568,
+   "face_h_px": 743,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HKjR70GCRPE__1337155_17",
+   "speaking": 0.08,
+   "head_move": 0.56,
+   "bg_motion": 0.02,
+   "source_video": "HKjR70GCRPE.mp4",
+   "track": "HKjR70GCRPE_1320_1380:17",
+   "start_s": 1337.155,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 174,
+   "face_h_px": 215,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HV0H6oc4Kvs__1144135_2",
+   "speaking": 0.5,
+   "head_move": 0.39,
+   "bg_motion": 0.08,
+   "source_video": "HV0H6oc4Kvs.mkv",
+   "track": "HV0H6oc4Kvs_1140_1200:2",
+   "start_s": 1144.135,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    346
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 95,
+   "face_h_px": 135,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IKdBLciu_-A__1533215_15",
+   "speaking": 0.1,
+   "head_move": 0.08,
+   "bg_motion": 0.0,
+   "source_video": "IKdBLciu_-A.mp4",
+   "track": "IKdBLciu_-A_1500_1560:15",
+   "start_s": 1533.215,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 272,
+   "face_h_px": 396,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IzvOYVMltkI__956195_47",
+   "speaking": 0.0,
+   "head_move": 1.18,
+   "bg_motion": 0.74,
+   "source_video": "IzvOYVMltkI.mp4",
+   "track": "IzvOYVMltkI_0900_0960:47",
+   "start_s": 956.195,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 192,
+   "face_h_px": 131,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__JNb4nWexD0I__1610255_22",
+   "speaking": 0.0,
+   "head_move": 0.56,
+   "bg_motion": 5.2,
+   "source_video": "JNb4nWexD0I.mkv",
+   "track": "JNb4nWexD0I_1560_1620:22",
+   "start_s": 1610.255,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 93,
+   "face_h_px": 128,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__KHHgQ_Pe4cI__1149505_6",
+   "speaking": 0.41,
+   "head_move": 0.2,
+   "bg_motion": 0.0,
+   "source_video": "KHHgQ_Pe4cI.mkv",
+   "track": "KHHgQ_Pe4cI_1140_1200:6",
+   "start_s": 1149.505,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 383,
+   "face_h_px": 518,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__LgBQlW6OTr0__1685445_3",
+   "speaking": 0.39,
+   "head_move": 0.03,
+   "bg_motion": 0.06,
+   "source_video": "LgBQlW6OTr0.mp4",
+   "track": "LgBQlW6OTr0_1680_1740:3",
+   "start_s": 1685.445,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 68,
+   "face_h_px": 113,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__P60OxWahxBQ__1209920_10",
+   "speaking": 0.49,
+   "head_move": 0.3,
+   "bg_motion": 0.0,
+   "source_video": "P60OxWahxBQ.mkv",
+   "track": "P60OxWahxBQ_1200_1260:10",
+   "start_s": 1209.92,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 436,
+   "face_h_px": 643,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__PmElx9ZVByw__1655820_28",
+   "speaking": 0.0,
+   "head_move": 0.36,
+   "bg_motion": 0.04,
+   "source_video": "PmElx9ZVByw.mp4",
+   "track": "PmElx9ZVByw_1620_1680:28",
+   "start_s": 1655.82,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 162,
+   "face_h_px": 239,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__UrsCy6qIGoo__1572180_4",
+   "speaking": 0.2,
+   "head_move": 0.04,
+   "bg_motion": 0.0,
+   "source_video": "UrsCy6qIGoo.mkv",
+   "track": "UrsCy6qIGoo_1560_1620:4",
+   "start_s": 1572.18,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 225,
+   "face_h_px": 275,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava___7oWZq_s_Sk__1469175_23",
+   "speaking": 0.0,
+   "head_move": 0.13,
+   "bg_motion": 0.01,
+   "source_video": "_7oWZq_s_Sk.mkv",
+   "track": "_7oWZq_s_Sk_1440_1500:23",
+   "start_s": 1469.175,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 112,
+   "face_h_px": 151,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__a5mEmM6w_ks__1049635_14",
+   "speaking": 0.11,
+   "head_move": 0.73,
+   "bg_motion": 0.08,
+   "source_video": "a5mEmM6w_ks.mkv",
+   "track": "a5mEmM6w_ks_1020_1080:14",
+   "start_s": 1049.635,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 119,
+   "face_h_px": 166,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__ax3q-RkVIt4__1548580_53",
+   "speaking": 0.68,
+   "head_move": 0.59,
+   "bg_motion": 0.01,
+   "source_video": "ax3q-RkVIt4.mp4",
+   "track": "ax3q-RkVIt4_1500_1560:53",
+   "start_s": 1548.58,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 179,
+   "face_h_px": 238,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__g1wyIcLPbq0__1742055_1",
+   "speaking": 0.0,
+   "head_move": 0.02,
+   "bg_motion": 0.0,
+   "source_video": "g1wyIcLPbq0.mp4",
+   "track": "g1wyIcLPbq0_1740_1800:1",
+   "start_s": 1742.055,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    622,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 357,
+   "face_h_px": 375,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__j5jmjhGBW44__1734615_78",
+   "speaking": 0.49,
+   "head_move": 0.1,
+   "bg_motion": 0.0,
+   "source_video": "j5jmjhGBW44.mkv",
+   "track": "j5jmjhGBW44_1680_1740:78",
+   "start_s": 1734.615,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    468
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 132,
+   "face_h_px": 177,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__kMy-6RtoOVU__1264610_8",
+   "speaking": 0.42,
+   "head_move": 0.23,
+   "bg_motion": 0.01,
+   "source_video": "kMy-6RtoOVU.mkv",
+   "track": "kMy-6RtoOVU_1260_1320:8",
+   "start_s": 1264.61,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 261,
+   "face_h_px": 400,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__qrkff49p4E4__1097630_5",
+   "speaking": 0.31,
+   "head_move": 0.2,
+   "bg_motion": 0.0,
+   "source_video": "qrkff49p4E4.mp4",
+   "track": "qrkff49p4E4_1080_1140:5",
+   "start_s": 1097.63,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 221,
+   "face_h_px": 308,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__rJKeqfTlAeY__1440575_1",
+   "speaking": 0.0,
+   "head_move": 0.24,
+   "bg_motion": 0.07,
+   "source_video": "rJKeqfTlAeY.mkv",
+   "track": "rJKeqfTlAeY_1440_1500:1",
+   "start_s": 1440.575,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 330,
+   "face_h_px": 454,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__xJmRNZVDDCY__1303615_26",
+   "speaking": 0.0,
+   "head_move": 0.19,
+   "bg_motion": 0.37,
+   "source_video": "xJmRNZVDDCY.mkv",
+   "track": "xJmRNZVDDCY_1260_1320:26",
+   "start_s": 1303.615,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 277,
+   "face_h_px": 407,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__yn9WN9lsHRE__1411695_3",
+   "speaking": 0.22,
+   "head_move": 1.41,
+   "bg_motion": 0.18,
+   "source_video": "yn9WN9lsHRE.mkv",
+   "track": "yn9WN9lsHRE_1380_1440:3",
+   "start_s": 1411.695,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 93,
+   "face_h_px": 119,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__z-fsLpGHq6o__915155_55",
+   "speaking": 0.3,
+   "head_move": 1.5,
+   "bg_motion": 0.14,
+   "source_video": "z-fsLpGHq6o.mkv",
+   "track": "z-fsLpGHq6o_0900_0960:55",
+   "start_s": 915.155,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 126,
+   "face_h_px": 193,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zC5Fh2tTS1U__1427900_13",
+   "speaking": 0.49,
+   "head_move": 0.38,
+   "bg_motion": 0.1,
+   "source_video": "zC5Fh2tTS1U.mp4",
+   "track": "zC5Fh2tTS1U_1380_1440:13",
+   "start_s": 1427.9,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 177,
+   "face_h_px": 202,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zR725veL-DI__1245755_36",
+   "speaking": 0.7,
+   "head_move": 0.67,
+   "bg_motion": 0.46,
+   "source_video": "zR725veL-DI.mkv",
+   "track": "zR725veL-DI_1200_1260:36",
+   "start_s": 1245.755,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 522,
+   "face_h_px": 674,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__053oq2xB3oU__1656190_27",
+   "speaking": 0.4,
+   "head_move": 0.31,
+   "bg_motion": 0.08,
+   "source_video": "053oq2xB3oU.mkv",
+   "track": "053oq2xB3oU_1620_1680:27",
+   "start_s": 1656.19,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 79,
+   "face_h_px": 116,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__1j20qq1JyX4__1795905_18",
+   "speaking": 0.32,
+   "head_move": 0.1,
+   "bg_motion": 0.0,
+   "source_video": "1j20qq1JyX4.mp4",
+   "track": "1j20qq1JyX4_1740_1800:18",
+   "start_s": 1795.905,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    600,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 214,
+   "face_h_px": 285,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2DUITARAsWQ__1011780_46",
+   "speaking": 0.0,
+   "head_move": 0.12,
+   "bg_motion": 0.0,
+   "source_video": "2DUITARAsWQ.mp4",
+   "track": "2DUITARAsWQ_0960_1020:46",
+   "start_s": 1011.78,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 212,
+   "face_h_px": 286,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2qQs3Y9OJX0__1668855_46",
+   "speaking": 0.0,
+   "head_move": 0.12,
+   "bg_motion": 0.08,
+   "source_video": "2qQs3Y9OJX0.mkv",
+   "track": "2qQs3Y9OJX0_1620_1680:46",
+   "start_s": 1668.855,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 71,
+   "face_h_px": 86,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__4ZpjKfu6Cl8__990895_8",
+   "speaking": 0.0,
+   "head_move": 0.3,
+   "bg_motion": 0.11,
+   "source_video": "4ZpjKfu6Cl8.mkv",
+   "track": "4ZpjKfu6Cl8_0960_1020:8",
+   "start_s": 990.895,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    620
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 307,
+   "face_h_px": 359,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__5milLu-6bWI__1125120_68",
+   "speaking": 0.1,
+   "head_move": 0.5,
+   "bg_motion": 0.86,
+   "source_video": "5milLu-6bWI.mp4",
+   "track": "5milLu-6bWI_1080_1140:68",
+   "start_s": 1125.12,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    788,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 106,
+   "face_h_px": 129,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__7YpF6DntOYw__1221300_5",
+   "speaking": 0.0,
+   "head_move": 0.14,
+   "bg_motion": 0.07,
+   "source_video": "7YpF6DntOYw.mkv",
+   "track": "7YpF6DntOYw_1200_1260:5",
+   "start_s": 1221.3,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 232,
+   "face_h_px": 299,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__8nO5FFbIAog__1407980_10",
+   "speaking": 0.0,
+   "head_move": 0.43,
+   "bg_motion": 0.51,
+   "source_video": "8nO5FFbIAog.webm",
+   "track": "8nO5FFbIAog_1380_1440:10",
+   "start_s": 1407.98,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 209,
+   "face_h_px": 295,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__BCiuXAuCKAU__1434660_19",
+   "speaking": 0.49,
+   "head_move": 0.08,
+   "bg_motion": 0.1,
+   "source_video": "BCiuXAuCKAU.mp4",
+   "track": "BCiuXAuCKAU_1380_1440:19",
+   "start_s": 1434.66,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 336,
+   "face_h_px": 379,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__C25wkwAMB-w__1428775_59",
+   "speaking": 0.35,
+   "head_move": 0.14,
+   "bg_motion": 0.01,
+   "source_video": "C25wkwAMB-w.mkv",
+   "track": "C25wkwAMB-w_1380_1440:59",
+   "start_s": 1428.775,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 416,
+   "face_h_px": 576,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HKjR70GCRPE__1452730_17",
+   "speaking": 0.0,
+   "head_move": 0.95,
+   "bg_motion": 0.07,
+   "source_video": "HKjR70GCRPE.mp4",
+   "track": "HKjR70GCRPE_1440_1500:17",
+   "start_s": 1452.73,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 157,
+   "face_h_px": 193,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HV0H6oc4Kvs__1191500_17",
+   "speaking": 0.0,
+   "head_move": 0.59,
+   "bg_motion": 0.6,
+   "source_video": "HV0H6oc4Kvs.mkv",
+   "track": "HV0H6oc4Kvs_1140_1200:17",
+   "start_s": 1191.5,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    346
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 128,
+   "face_h_px": 187,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IKdBLciu_-A__1723955_27",
+   "speaking": 0.24,
+   "head_move": 1.07,
+   "bg_motion": 0.12,
+   "source_video": "IKdBLciu_-A.mp4",
+   "track": "IKdBLciu_-A_1680_1740:27",
+   "start_s": 1723.955,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 134,
+   "face_h_px": 193,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IzvOYVMltkI__1328790_5",
+   "speaking": 0.45,
+   "head_move": 0.87,
+   "bg_motion": 0.12,
+   "source_video": "IzvOYVMltkI.mp4",
+   "track": "IzvOYVMltkI_1320_1380:5",
+   "start_s": 1328.79,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 113,
+   "face_h_px": 141,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__JNb4nWexD0I__1115695_9",
+   "speaking": 0.66,
+   "head_move": 0.25,
+   "bg_motion": 1.84,
+   "source_video": "JNb4nWexD0I.mkv",
+   "track": "JNb4nWexD0I_1080_1140:9",
+   "start_s": 1115.695,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 127,
+   "face_h_px": 181,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__KHHgQ_Pe4cI__1461070_13",
+   "speaking": 0.38,
+   "head_move": 0.18,
+   "bg_motion": 0.0,
+   "source_video": "KHHgQ_Pe4cI.mkv",
+   "track": "KHHgQ_Pe4cI_1440_1500:13",
+   "start_s": 1461.07,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 400,
+   "face_h_px": 494,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__LgBQlW6OTr0__1107895_43",
+   "speaking": 0.0,
+   "head_move": 0.51,
+   "bg_motion": 2.22,
+   "source_video": "LgBQlW6OTr0.mp4",
+   "track": "LgBQlW6OTr0_1080_1140:43",
+   "start_s": 1107.895,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 107,
+   "face_h_px": 158,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__P60OxWahxBQ__1513825_17",
+   "speaking": 0.0,
+   "head_move": 0.1,
+   "bg_motion": 0.0,
+   "source_video": "P60OxWahxBQ.mkv",
+   "track": "P60OxWahxBQ_1500_1560:17",
+   "start_s": 1513.825,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 637,
+   "face_h_px": 911,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__PmElx9ZVByw__1594230_29",
+   "speaking": 0.25,
+   "head_move": 0.17,
+   "bg_motion": 0.04,
+   "source_video": "PmElx9ZVByw.mp4",
+   "track": "PmElx9ZVByw_1560_1620:29",
+   "start_s": 1594.23,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 165,
+   "face_h_px": 243,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__UrsCy6qIGoo__962875_3",
+   "speaking": 0.0,
+   "head_move": 0.07,
+   "bg_motion": 0.0,
+   "source_video": "UrsCy6qIGoo.mkv",
+   "track": "UrsCy6qIGoo_0960_1020:3",
+   "start_s": 962.875,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 245,
+   "face_h_px": 298,
+   "frames_with_face": 76,
+   "result": "ok"
+  },
+  {
+   "id": "ava___7oWZq_s_Sk__1260715_3",
+   "speaking": 0.64,
+   "head_move": 0.68,
+   "bg_motion": 0.16,
+   "source_video": "_7oWZq_s_Sk.mkv",
+   "track": "_7oWZq_s_Sk_1260_1320:3",
+   "start_s": 1260.715,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 97,
+   "face_h_px": 140,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__a5mEmM6w_ks__1243395_12",
+   "speaking": 0.46,
+   "head_move": 0.24,
+   "bg_motion": 0.19,
+   "source_video": "a5mEmM6w_ks.mkv",
+   "track": "a5mEmM6w_ks_1200_1260:12",
+   "start_s": 1243.395,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 127,
+   "face_h_px": 190,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__ax3q-RkVIt4__1057045_20",
+   "speaking": 0.02,
+   "head_move": 0.15,
+   "bg_motion": 0.0,
+   "source_video": "ax3q-RkVIt4.mp4",
+   "track": "ax3q-RkVIt4_1020_1080:20",
+   "start_s": 1057.045,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 182,
+   "face_h_px": 231,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__g1wyIcLPbq0__1771695_4",
+   "speaking": 0.0,
+   "head_move": 0.06,
+   "bg_motion": 0.15,
+   "source_video": "g1wyIcLPbq0.mp4",
+   "track": "g1wyIcLPbq0_1740_1800:4",
+   "start_s": 1771.695,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    622,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 183,
+   "face_h_px": 238,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__j5jmjhGBW44__1596275_15",
+   "speaking": 0.0,
+   "head_move": 0.34,
+   "bg_motion": 0.0,
+   "source_video": "j5jmjhGBW44.mkv",
+   "track": "j5jmjhGBW44_1560_1620:15",
+   "start_s": 1596.275,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    468
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 150,
+   "face_h_px": 193,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__kMy-6RtoOVU__975665_5",
+   "speaking": 0.37,
+   "head_move": 0.17,
+   "bg_motion": 0.0,
+   "source_video": "kMy-6RtoOVU.mkv",
+   "track": "kMy-6RtoOVU_0960_1020:5",
+   "start_s": 975.665,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 271,
+   "face_h_px": 368,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__qrkff49p4E4__1597835_33",
+   "speaking": 0.0,
+   "head_move": 0.6,
+   "bg_motion": 0.81,
+   "source_video": "qrkff49p4E4.mp4",
+   "track": "qrkff49p4E4_1560_1620:33",
+   "start_s": 1597.835,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 139,
+   "face_h_px": 195,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__rJKeqfTlAeY__1298290_10",
+   "speaking": 1.0,
+   "head_move": 1.9,
+   "bg_motion": 2.08,
+   "source_video": "rJKeqfTlAeY.mkv",
+   "track": "rJKeqfTlAeY_1260_1320:10",
+   "start_s": 1298.29,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 159,
+   "face_h_px": 226,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__xJmRNZVDDCY__1460680_3",
+   "speaking": 0.0,
+   "head_move": 0.05,
+   "bg_motion": 0.0,
+   "source_video": "xJmRNZVDDCY.mkv",
+   "track": "xJmRNZVDDCY_1440_1500:3",
+   "start_s": 1460.68,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 531,
+   "face_h_px": 675,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__yn9WN9lsHRE__1542295_69",
+   "speaking": 0.0,
+   "head_move": 0.72,
+   "bg_motion": 1.73,
+   "source_video": "yn9WN9lsHRE.mkv",
+   "track": "yn9WN9lsHRE_1500_1560:69",
+   "start_s": 1542.295,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 241,
+   "face_h_px": 272,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__z-fsLpGHq6o__1552660_114",
+   "speaking": 0.41,
+   "head_move": 0.1,
+   "bg_motion": 0.02,
+   "source_video": "z-fsLpGHq6o.mkv",
+   "track": "z-fsLpGHq6o_1500_1560:114",
+   "start_s": 1552.66,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 301,
+   "face_h_px": 345,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zC5Fh2tTS1U__1598030_15",
+   "speaking": 0.09,
+   "head_move": 0.13,
+   "bg_motion": 0.38,
+   "source_video": "zC5Fh2tTS1U.mp4",
+   "track": "zC5Fh2tTS1U_1560_1620:15",
+   "start_s": 1598.03,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 181,
+   "face_h_px": 219,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zR725veL-DI__953455_69",
+   "speaking": 0.49,
+   "head_move": 0.08,
+   "bg_motion": 0.0,
+   "source_video": "zR725veL-DI.mkv",
+   "track": "zR725veL-DI_0900_0960:69",
+   "start_s": 953.455,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 604,
+   "face_h_px": 777,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__053oq2xB3oU__1325275_3",
+   "speaking": 0.49,
+   "head_move": 0.25,
+   "bg_motion": 0.0,
+   "source_video": "053oq2xB3oU.mkv",
+   "track": "053oq2xB3oU_1320_1380:3",
+   "start_s": 1325.275,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 114,
+   "face_h_px": 142,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__1j20qq1JyX4__1027270_6",
+   "speaking": 0.0,
+   "head_move": 0.21,
+   "bg_motion": 0.0,
+   "source_video": "1j20qq1JyX4.mp4",
+   "track": "1j20qq1JyX4_1020_1080:6",
+   "start_s": 1027.27,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    600,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 257,
+   "face_h_px": 349,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2DUITARAsWQ__975660_16",
+   "speaking": 0.0,
+   "head_move": 0.26,
+   "bg_motion": 0.11,
+   "source_video": "2DUITARAsWQ.mp4",
+   "track": "2DUITARAsWQ_0960_1020:16",
+   "start_s": 975.66,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 96,
+   "face_h_px": 125,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2qQs3Y9OJX0__1597170_24",
+   "speaking": 0.78,
+   "head_move": 0.84,
+   "bg_motion": 0.48,
+   "source_video": "2qQs3Y9OJX0.mkv",
+   "track": "2qQs3Y9OJX0_1560_1620:24",
+   "start_s": 1597.17,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 71,
+   "face_h_px": 93,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__4ZpjKfu6Cl8__994930_12",
+   "speaking": 0.0,
+   "head_move": 0.63,
+   "bg_motion": 0.02,
+   "source_video": "4ZpjKfu6Cl8.mkv",
+   "track": "4ZpjKfu6Cl8_0960_1020:12",
+   "start_s": 994.93,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    620
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 117,
+   "face_h_px": 147,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__5milLu-6bWI__1483895_39",
+   "speaking": 0.0,
+   "head_move": 0.21,
+   "bg_motion": 0.24,
+   "source_video": "5milLu-6bWI.mp4",
+   "track": "5milLu-6bWI_1440_1500:39",
+   "start_s": 1483.895,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    788,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 206,
+   "face_h_px": 309,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__7YpF6DntOYw__1295435_39",
+   "speaking": 0.35,
+   "head_move": 0.4,
+   "bg_motion": 0.04,
+   "source_video": "7YpF6DntOYw.mkv",
+   "track": "7YpF6DntOYw_1260_1320:39",
+   "start_s": 1295.435,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 426,
+   "face_h_px": 589,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__8nO5FFbIAog__1392455_5",
+   "speaking": 0.0,
+   "head_move": 0.45,
+   "bg_motion": 0.0,
+   "source_video": "8nO5FFbIAog.webm",
+   "track": "8nO5FFbIAog_1380_1440:5",
+   "start_s": 1392.455,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 232,
+   "face_h_px": 317,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__BCiuXAuCKAU__1232615_17",
+   "speaking": 0.0,
+   "head_move": 0.18,
+   "bg_motion": 0.18,
+   "source_video": "BCiuXAuCKAU.mp4",
+   "track": "BCiuXAuCKAU_1200_1260:17",
+   "start_s": 1232.615,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 227,
+   "face_h_px": 245,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__C25wkwAMB-w__1134980_29",
+   "speaking": 0.0,
+   "head_move": 0.09,
+   "bg_motion": 0.0,
+   "source_video": "C25wkwAMB-w.mkv",
+   "track": "C25wkwAMB-w_1080_1140:29",
+   "start_s": 1134.98,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 532,
+   "face_h_px": 742,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HKjR70GCRPE__1433740_29",
+   "speaking": 0.0,
+   "head_move": 0.1,
+   "bg_motion": 0.0,
+   "source_video": "HKjR70GCRPE.mp4",
+   "track": "HKjR70GCRPE_1380_1440:29",
+   "start_s": 1433.74,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 161,
+   "face_h_px": 200,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HV0H6oc4Kvs__1453350_8",
+   "speaking": 0.0,
+   "head_move": 0.41,
+   "bg_motion": 0.18,
+   "source_video": "HV0H6oc4Kvs.mkv",
+   "track": "HV0H6oc4Kvs_1440_1500:8",
+   "start_s": 1453.35,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    346
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 65,
+   "face_h_px": 67,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IKdBLciu_-A__1237380_37",
+   "speaking": 0.0,
+   "head_move": 0.45,
+   "bg_motion": 0.03,
+   "source_video": "IKdBLciu_-A.mp4",
+   "track": "IKdBLciu_-A_1200_1260:37",
+   "start_s": 1237.38,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 143,
+   "face_h_px": 179,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IzvOYVMltkI__981175_17",
+   "speaking": 0.0,
+   "head_move": 1.54,
+   "bg_motion": 1.05,
+   "source_video": "IzvOYVMltkI.mp4",
+   "track": "IzvOYVMltkI_0960_1020:17",
+   "start_s": 981.175,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 136,
+   "face_h_px": 110,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__JNb4nWexD0I__1736575_59",
+   "speaking": 0.0,
+   "head_move": 0.91,
+   "bg_motion": 1.83,
+   "source_video": "JNb4nWexD0I.mkv",
+   "track": "JNb4nWexD0I_1680_1740:59",
+   "start_s": 1736.575,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 94,
+   "face_h_px": 118,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__KHHgQ_Pe4cI__1285955_17",
+   "speaking": 0.0,
+   "head_move": 0.58,
+   "bg_motion": 0.0,
+   "source_video": "KHHgQ_Pe4cI.mkv",
+   "track": "KHHgQ_Pe4cI_1260_1320:17",
+   "start_s": 1285.955,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 329,
+   "face_h_px": 462,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__LgBQlW6OTr0__1669630_73",
+   "speaking": 0.52,
+   "head_move": 0.57,
+   "bg_motion": 0.05,
+   "source_video": "LgBQlW6OTr0.mp4",
+   "track": "LgBQlW6OTr0_1620_1680:73",
+   "start_s": 1669.63,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 67,
+   "face_h_px": 125,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__P60OxWahxBQ__908420_6",
+   "speaking": 0.34,
+   "head_move": 0.02,
+   "bg_motion": 0.0,
+   "source_video": "P60OxWahxBQ.mkv",
+   "track": "P60OxWahxBQ_0900_0960:6",
+   "start_s": 908.42,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 614,
+   "face_h_px": 872,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__PmElx9ZVByw__1638395_15",
+   "speaking": 0.0,
+   "head_move": 0.24,
+   "bg_motion": 0.13,
+   "source_video": "PmElx9ZVByw.mp4",
+   "track": "PmElx9ZVByw_1620_1680:15",
+   "start_s": 1638.395,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 161,
+   "face_h_px": 232,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__UrsCy6qIGoo__1648435_11",
+   "speaking": 0.43,
+   "head_move": 1.43,
+   "bg_motion": 0.06,
+   "source_video": "UrsCy6qIGoo.mkv",
+   "track": "UrsCy6qIGoo_1620_1680:11",
+   "start_s": 1648.435,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 117,
+   "face_h_px": 149,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava___7oWZq_s_Sk__1267389_6",
+   "speaking": 0.22,
+   "head_move": 0.28,
+   "bg_motion": 0.07,
+   "source_video": "_7oWZq_s_Sk.mkv",
+   "track": "_7oWZq_s_Sk_1260_1320:6",
+   "start_s": 1267.39,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 100,
+   "face_h_px": 138,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__a5mEmM6w_ks__929120_43",
+   "speaking": 0.0,
+   "head_move": 0.91,
+   "bg_motion": 0.11,
+   "source_video": "a5mEmM6w_ks.mkv",
+   "track": "a5mEmM6w_ks_0900_0960:43",
+   "start_s": 929.12,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 69,
+   "face_h_px": 102,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__ax3q-RkVIt4__1443400_1",
+   "speaking": 0.0,
+   "head_move": 0.21,
+   "bg_motion": 0.07,
+   "source_video": "ax3q-RkVIt4.mp4",
+   "track": "ax3q-RkVIt4_1440_1500:1",
+   "start_s": 1443.4,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 64,
+   "face_h_px": 86,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__g1wyIcLPbq0__1380100_1",
+   "speaking": 0.19,
+   "head_move": 0.48,
+   "bg_motion": 3.23,
+   "source_video": "g1wyIcLPbq0.mp4",
+   "track": "g1wyIcLPbq0_1380_1440:1",
+   "start_s": 1380.1,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    622,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 123,
+   "face_h_px": 158,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__j5jmjhGBW44__1309940_21",
+   "speaking": 0.0,
+   "head_move": 0.18,
+   "bg_motion": 0.0,
+   "source_video": "j5jmjhGBW44.mkv",
+   "track": "j5jmjhGBW44_1260_1320:21",
+   "start_s": 1309.94,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    468
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 125,
+   "face_h_px": 180,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__kMy-6RtoOVU__1615410_55",
+   "speaking": 0.73,
+   "head_move": 0.74,
+   "bg_motion": 0.0,
+   "source_video": "kMy-6RtoOVU.mkv",
+   "track": "kMy-6RtoOVU_1560_1620:55",
+   "start_s": 1615.41,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 320,
+   "face_h_px": 459,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__qrkff49p4E4__1562240_4",
+   "speaking": 0.16,
+   "head_move": 0.02,
+   "bg_motion": 0.05,
+   "source_video": "qrkff49p4E4.mp4",
+   "track": "qrkff49p4E4_1560_1620:4",
+   "start_s": 1562.24,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 112,
+   "face_h_px": 141,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__rJKeqfTlAeY__902255_1",
+   "speaking": 0.35,
+   "head_move": 0.04,
+   "bg_motion": 0.0,
+   "source_video": "rJKeqfTlAeY.mkv",
+   "track": "rJKeqfTlAeY_0900_0960:1",
+   "start_s": 902.255,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 621,
+   "face_h_px": 827,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__xJmRNZVDDCY__1048610_7",
+   "speaking": 0.0,
+   "head_move": 0.27,
+   "bg_motion": 0.18,
+   "source_video": "xJmRNZVDDCY.mkv",
+   "track": "xJmRNZVDDCY_1020_1080:7",
+   "start_s": 1048.61,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 224,
+   "face_h_px": 283,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__yn9WN9lsHRE__1267240_16",
+   "speaking": 0.66,
+   "head_move": 0.81,
+   "bg_motion": 0.04,
+   "source_video": "yn9WN9lsHRE.mkv",
+   "track": "yn9WN9lsHRE_1260_1320:16",
+   "start_s": 1267.24,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    854,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 96,
+   "face_h_px": 156,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__z-fsLpGHq6o__944715_108",
+   "speaking": 0.41,
+   "head_move": 0.29,
+   "bg_motion": 0.05,
+   "source_video": "z-fsLpGHq6o.mkv",
+   "track": "z-fsLpGHq6o_0900_0960:108",
+   "start_s": 944.715,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 286,
+   "face_h_px": 328,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zC5Fh2tTS1U__1130310_38",
+   "speaking": 0.0,
+   "head_move": 0.44,
+   "bg_motion": 0.8,
+   "source_video": "zC5Fh2tTS1U.mp4",
+   "track": "zC5Fh2tTS1U_1080_1140:38",
+   "start_s": 1130.31,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 99,
+   "face_h_px": 109,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__zR725veL-DI__1693730_4",
+   "speaking": 0.0,
+   "head_move": 0.11,
+   "bg_motion": 0.0,
+   "source_video": "zR725veL-DI.mkv",
+   "track": "zR725veL-DI_1680_1740:4",
+   "start_s": 1693.73,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 858,
+   "face_h_px": 920,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__1j20qq1JyX4__1154265_17",
+   "speaking": 0.0,
+   "head_move": 0.23,
+   "bg_motion": 0.17,
+   "source_video": "1j20qq1JyX4.mp4",
+   "track": "1j20qq1JyX4_1140_1200:17",
+   "start_s": 1154.265,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    600,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 147,
+   "face_h_px": 221,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2DUITARAsWQ__946010_33",
+   "speaking": 0.0,
+   "head_move": 0.11,
+   "bg_motion": 0.16,
+   "source_video": "2DUITARAsWQ.mp4",
+   "track": "2DUITARAsWQ_0900_0960:33",
+   "start_s": 946.01,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 137,
+   "face_h_px": 184,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__2qQs3Y9OJX0__1231120_42",
+   "speaking": 0.0,
+   "head_move": 0.22,
+   "bg_motion": 0.0,
+   "source_video": "2qQs3Y9OJX0.mkv",
+   "track": "2qQs3Y9OJX0_1200_1260:42",
+   "start_s": 1231.12,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    480,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 151,
+   "face_h_px": 196,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__4ZpjKfu6Cl8__1472245_23",
+   "speaking": 0.44,
+   "head_move": 0.07,
+   "bg_motion": 0.06,
+   "source_video": "4ZpjKfu6Cl8.mkv",
+   "track": "4ZpjKfu6Cl8_1440_1500:23",
+   "start_s": 1472.245,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    620
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 254,
+   "face_h_px": 311,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__5milLu-6bWI__1479680_37",
+   "speaking": 0.36,
+   "head_move": 0.11,
+   "bg_motion": 0.0,
+   "source_video": "5milLu-6bWI.mp4",
+   "track": "5milLu-6bWI_1440_1500:37",
+   "start_s": 1479.68,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    788,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 244,
+   "face_h_px": 311,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__7YpF6DntOYw__1468670_11",
+   "speaking": 0.29,
+   "head_move": 0.04,
+   "bg_motion": 0.01,
+   "source_video": "7YpF6DntOYw.mkv",
+   "track": "7YpF6DntOYw_1440_1500:11",
+   "start_s": 1468.67,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 405,
+   "face_h_px": 521,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__8nO5FFbIAog__1403335_8",
+   "speaking": 0.02,
+   "head_move": 0.28,
+   "bg_motion": 0.59,
+   "source_video": "8nO5FFbIAog.webm",
+   "track": "8nO5FFbIAog_1380_1440:8",
+   "start_s": 1403.335,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 162,
+   "face_h_px": 280,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__BCiuXAuCKAU__1179830_23",
+   "speaking": 0.31,
+   "head_move": 0.14,
+   "bg_motion": 0.0,
+   "source_video": "BCiuXAuCKAU.mp4",
+   "track": "BCiuXAuCKAU_1140_1200:23",
+   "start_s": 1179.83,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 559,
+   "face_h_px": 574,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__C25wkwAMB-w__1174910_13",
+   "speaking": 0.0,
+   "head_move": 0.11,
+   "bg_motion": 0.02,
+   "source_video": "C25wkwAMB-w.mkv",
+   "track": "C25wkwAMB-w_1140_1200:13",
+   "start_s": 1174.91,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 532,
+   "face_h_px": 679,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HKjR70GCRPE__1380115_1",
+   "speaking": 0.22,
+   "head_move": 0.05,
+   "bg_motion": 0.0,
+   "source_video": "HKjR70GCRPE.mp4",
+   "track": "HKjR70GCRPE_1380_1440:1",
+   "start_s": 1380.115,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 135,
+   "face_h_px": 161,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__HV0H6oc4Kvs__1156530_4",
+   "speaking": 0.21,
+   "head_move": 0.68,
+   "bg_motion": 0.69,
+   "source_video": "HV0H6oc4Kvs.mkv",
+   "track": "HV0H6oc4Kvs_1140_1200:4",
+   "start_s": 1156.53,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    346
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 90,
+   "face_h_px": 127,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__IKdBLciu_-A__1717550_25",
+   "speaking": 0.0,
+   "head_move": 0.3,
+   "bg_motion": 0.0,
+   "source_video": "IKdBLciu_-A.mp4",
+   "track": "IKdBLciu_-A_1680_1740:25",
+   "start_s": 1717.55,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 229,
+   "face_h_px": 297,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__JNb4nWexD0I__1645035_14",
+   "speaking": 0.11,
+   "head_move": 0.37,
+   "bg_motion": 0.62,
+   "source_video": "JNb4nWexD0I.mkv",
+   "track": "JNb4nWexD0I_1620_1680:14",
+   "start_s": 1645.035,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 87,
+   "face_h_px": 110,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__KHHgQ_Pe4cI__1267840_9",
+   "speaking": 0.0,
+   "head_move": 0.16,
+   "bg_motion": 0.0,
+   "source_video": "KHHgQ_Pe4cI.mkv",
+   "track": "KHHgQ_Pe4cI_1260_1320:9",
+   "start_s": 1267.84,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 397,
+   "face_h_px": 536,
+   "frames_with_face": 80,
+   "result": "ok"
+  },
+  {
+   "id": "ava__LgBQlW6OTr0__986525_44",
+   "speaking": 0.0,
+   "head_move": 0.87,
+   "bg_motion": 0.07,
+   "source_video": "LgBQlW6OTr0.mp4",
+   "track": "LgBQlW6OTr0_0960_1020:44",
+   "start_s": 986.525,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 106,
+   "face_h_px": 155,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__P60OxWahxBQ__1330240_5",
+   "speaking": 0.0,
+   "head_move": 0.29,
+   "bg_motion": 0.0,
+   "source_video": "P60OxWahxBQ.mkv",
+   "track": "P60OxWahxBQ_1320_1380:5",
+   "start_s": 1330.24,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    1920,
+    1080
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 222,
+   "face_h_px": 325,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__PmElx9ZVByw__1665395_36",
+   "speaking": 0.0,
+   "head_move": 0.02,
+   "bg_motion": 0.01,
+   "source_video": "PmElx9ZVByw.mp4",
+   "track": "PmElx9ZVByw_1620_1680:36",
+   "start_s": 1665.395,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    656,
+    480
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 164,
+   "face_h_px": 230,
+   "frames_with_face": 81,
+   "result": "ok"
+  },
+  {
+   "id": "ava__UrsCy6qIGoo__1180355_42",
+   "speaking": 0.0,
+   "head_move": 0.14,
+   "bg_motion": 0.0,
+   "source_video": "UrsCy6qIGoo.mkv",
+   "track": "UrsCy6qIGoo_1140_1200:42",
+   "start_s": 1180.355,
+   "source": "AVA-ActiveSpeaker val v1.0",
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25,
+   "frames": 81,
+   "face_w_px": 191,
+   "face_h_px": 260,
+   "frames_with_face": 81,
+   "result": "ok"
+  }
+ ]
+}
