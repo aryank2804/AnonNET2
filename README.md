@@ -4,6 +4,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License"></a>
   <a href="https://anilegin.github.io/anonnet2-project-website/assets/paper/AnonNET2.pdf"><img src="https://img.shields.io/badge/Paper-AnonNET2-red" alt="Paper"></a>
   <a href="https://anilegin.github.io/anonnet2-project-website/"><img src="https://img.shields.io/badge/Project-AnonNET2-green" alt="Project page"></a>
+  <a href="https://github.com/anilegin/VEIL-Bench"><img src="https://img.shields.io/badge/Benchmark-VEIL--Bench-purple" alt="VEIL-Bench evaluation repository"></a>
   <a href="https://github.com/aryank2804/AnonNET2/pkgs/container/anonnet2"><img src="https://img.shields.io/badge/GHCR-anonnet2-blue" alt="Container image"></a>
   <a href="https://github.com/aryank2804/AnonNET2"><img src="https://img.shields.io/github/stars/aryank2804/AnonNET2" alt="GitHub stars"></a>
 </p>
@@ -25,6 +26,8 @@
 </p>
 
 **AnonNET2** replaces the face of one person in a video with a synthetic identity while preserving facial expression, head motion, pose, and scene context. This repository provides the inference pipeline. See the [project page](https://anilegin.github.io/anonnet2-project-website/) for video examples and evaluation results.
+
+We introduced [VEIL-Bench](https://github.com/anilegin/VEIL-Bench) in the AnonNET2 paper to compare video face anonymization methods. You can use it to evaluate AnonNET2 or your own method across seven benchmark sets and see how well each protects identity while preserving facial motion, visual quality, and the surrounding scene.
 
 ## How it works
 
