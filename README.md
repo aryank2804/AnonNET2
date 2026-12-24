@@ -10,13 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://aryank2804.github.io">Aryan Khurana<sup>1,3</sup>,
+  <a href="https://aryank2804.github.io">Aryan Khurana</a><sup>1,3</sup>,
   <a href="https://anilegin.com">Anil Egin</a><sup>2</sup>,
   <a href="https://www.michalbalazia.com/">Michal Balazia</a><sup>1</sup>,
   Vinay Chamola<sup>3</sup>,
   <a href="https://www-sop.inria.fr/members/Antitza.Dantcheva/">Antitza Dantcheva</a><sup>1</sup>
   <br>
-  <sup>1</sup> Inria, Université Côte d’Azur · <sup>2</sup> Sapienza University of Rome · <sup>3</sup> BITS Pilani
+  <sup>1</sup> Inria, Université Côte d’Azur ·
+  <sup>2</sup> Sapienza University of Rome ·
+  <sup>3</sup> BITS Pilani
 </p>
 
 <p align="center">
