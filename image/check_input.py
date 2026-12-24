@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Input rules, checked before any model runs. Env: flux (InsightFace).
-  1. the video can be read and has at most MAX_FRAMES frames (81: what the model makes in one go)
+  1. the video can be read (MAX_FRAMES is the single-generation limit)
   2. no frame shows more than one face
 Faces are found the way step 1 (gen_faces_sets.py) finds them: InsightFace buffalo_l detector, det_size 640,
 default threshold, frame padded with a 100 px black border.
 Usage: check_input.py OUT_JSON MAX_FRAMES REFUSED_DIR clip_id=/path/video ..."""
 import json, sys
+from itertools import chain
 from pathlib import Path
 
 import cv2
@@ -25,11 +26,12 @@ print("input check: face finder running on", app.det_model.session.get_providers
 PAD = 100
 
 
-def check_faces(clip, frames, fps, r):
+def check_faces(clip, frames, fps, r, tail=()):
     h, w = frames[0].shape[:2]
     r.update(frames=len(frames), fps=fps, width=w, height=h)
     counts = []
-    for i, f in enumerate(frames):
+    for i, f in enumerate(chain(frames, tail)):
+        r["frames"] = max(r["frames"], i + 1)
         img = cv2.copyMakeBorder(f, PAD, PAD, PAD, PAD, cv2.BORDER_CONSTANT, value=(0, 0, 0))
         faces = app.get(img)
         counts.append(len(faces))
@@ -53,6 +55,14 @@ def check_faces(clip, frames, fps, r):
         r["frames_without_face"] = counts.count(0)
 
 
+def remaining_frames(cap):
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            return
+        yield frame
+
+
 result = {}
 for clip, path in items:
     r = {"path": path, "ok": False}
@@ -60,18 +70,18 @@ for clip, path in items:
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS)
     frames = []
-    while len(frames) <= max_frames:          # stop reading once it is known to be too long
+    while len(frames) <= max_frames:
         ok, f = cap.read()
         if not ok:
             break
         frames.append(f)
-    cap.release()
     if not frames:
         r["reason"] = "could not read any frame (not a video, or a codec OpenCV cannot decode)"
     elif len(frames) > max_frames:
-        r["reason"] = f"too long: more than {max_frames} frames. Cut it into pieces of at most {max_frames} frames first."
+        check_faces(clip, frames, fps, r, remaining_frames(cap))
     else:
         check_faces(clip, frames, fps, r)
+    cap.release()
     print(f"  {clip}: {'ok' if r['ok'] else 'REFUSED - ' + r['reason']}", flush=True)
 
 Path(out_json).write_text(json.dumps(result, indent=1))

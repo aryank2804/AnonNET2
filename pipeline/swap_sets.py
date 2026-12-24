@@ -3,6 +3,7 @@
 Reads clips and faces, writes only under akhurana/dvx."""
 import argparse, json, math, os, shutil, sys, time, traceback
 from pathlib import Path
+from long_video import checked_lengths, is_long, swap_long
 
 ap = argparse.ArgumentParser()
 ap.add_argument("clips", nargs="+", help="clip ids, or a .txt file with one id per line")
@@ -39,9 +40,11 @@ def write(p, frames, fps):
     tmp = p.with_name(p.stem + ".part.mp4")
     w = imageio.get_writer(str(tmp), fps=fps, codec="libx264", quality=None, macro_block_size=1,
                            ffmpeg_params=["-crf", "12"])
-    for f in frames:
-        w.append_data(f[:, :, ::-1])
-    w.close()
+    try:
+        for f in frames:
+            w.append_data(f[:, :, ::-1])
+    finally:
+        w.close()
     tmp.replace(p)
 
 def current_anonnet2(clip, n):
@@ -63,6 +66,7 @@ clips = []
 for c in a.clips:
     clips += [l.strip() for l in open(c) if l.strip()] if c.endswith(".txt") else [c]
 
+lengths = checked_lengths()
 model, failed = None, []
 for k, clip in enumerate(clips, 1):
     final = OUT / f"{clip}.mp4"
@@ -75,6 +79,10 @@ for k, clip in enumerate(clips, 1):
         face = R / __import__("os").environ.get("WORK", "anon2v3") / "faces" / f"{clip}.png"
         assert src_path.exists(), f"no clip: {src_path}"
         assert face.exists(), f"no generated face: {face}"
+        expected = lengths.get(clip)
+        if is_long(src_path, expected):
+            model = swap_long(model, R, clip, src_path, face, final, a.crop, a, write, read, expected)
+            continue
         src = read(src_path)
         fps = cv2.VideoCapture(str(src_path)).get(cv2.CAP_PROP_FPS) or 25
         N, (h, w) = len(src), src[0].shape[:2]

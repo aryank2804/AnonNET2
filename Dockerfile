@@ -1,8 +1,8 @@
-# AnonNET2 video anonymization: input video (one person, at most 81 frames) -> same video with a synthetic face.
+# AnonNET2 video anonymization: input video (one person) -> same video with a synthetic face.
 # Build:  docker build -t anonnet2 .        (about 17 GB; models are not inside, see README.md)
 # Same code, versions and settings as the cluster's v3 pipeline (anon2v3 + dvx), reproduced here:
 #   envs/*.lock   the three Python environments, versions taken from the cluster's pip freeze
-#   pipeline/     the cluster scripts, unchanged
+#   pipeline/     the cluster scripts and long-video inference
 #   image/        new: the command that runs them, input checks, model download, report
 FROM ubuntu:22.04
 

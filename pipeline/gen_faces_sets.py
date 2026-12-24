@@ -13,6 +13,7 @@ import cv2, numpy as np, torch
 from insightface.app import FaceAnalysis
 configure_ort()
 import prompt_bank as pb
+from long_video import MAX_FRAMES, checked_lengths, decoded
 
 ap = argparse.ArgumentParser()
 ap.add_argument("clips")
@@ -71,18 +72,26 @@ def save_cache():
     tmp.replace(CACHE)
 
 new = [c for c in clips if c not in saved]
+lengths = checked_lengths()
 print(f"attributes: {len(clips) - len(new)} already saved, {len(new)} to do", flush=True)
 t0 = time.time()
 for n, clip in enumerate(new, 1):
     if n % 10 == 0:
         print(f"  looked at {n}/{len(new)} ({(time.time() - t0) / (n - 1):.1f} s per clip)", flush=True)
     cap = cv2.VideoCapture(str(R / os.environ.get("CLIPS", "veilv3/clips_81f") / f"{clip}.mp4"))
-    frames = []
-    while True:
-        ok, f = cap.read()
-        if not ok:
-            break
-        frames.append(f)
+    length = lengths.get(clip, 0)
+    if length > MAX_FRAMES:
+        # Same five linspace positions, without retaining the entire source.
+        selected = set(np.linspace(0, length - 1, 5).astype(int))
+        frames = [f for i, f in enumerate(decoded(cap)) if i in selected]
+        cap.release()
+    else:
+        frames = []
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            frames.append(f)
     ages, embs, paths = [], [], []
     for k, i in enumerate(np.linspace(0, len(frames) - 1, 5).astype(int) if frames else []):
         img = padded(frames[i], 100)          # VoxCeleb crops are tight; the detector needs a border

@@ -5,7 +5,7 @@
 #   run  ...   anonymize videos
 #   selftest   run the whole pipeline on DreamID-V's own sample video
 #   versions   what is inside this image
-# The steps are the cluster's scripts, unchanged (pipeline/ in the build folder). This file only sets up the
+# The steps use the cluster scripts in pipeline/. This file sets up the
 # folders they expect, checks the input rules, and collects the results.
 set -uo pipefail
 A=/opt/anonnet2
@@ -20,7 +20,7 @@ die() { echo "[anonymize] ERROR: $*" >&2; exit 1; }
 usage() {
 cat <<'EOF'
 anonymize run [options] VIDEO_OR_FOLDER ...
-  Every input must be at most 81 frames long and show one person: a video with two faces in any frame is refused.
+  Each video must show one person. Longer videos use overlapping windows of up to 81 frames.
   Inputs are paths inside the container (mount your videos, e.g. at /in). Results go to /out.
   options:
     --out DIR          where results go (default /out)
@@ -133,7 +133,7 @@ echo "image: $(head -1 $A/BUILD_INFO)" >> "$LOG"
 
 # ---------- the folder layout the cluster scripts expect ($R/anon2v3, $R/dvx, $R/models) ----------
 mkdir -p "$R/anon2v3" "$R/dvx/weights" "$R/models" "$R/clips"
-for f in gen_faces_sets.py prompt_bank.py facex_batch.py swap_sets.py swap_crops.py tolerant_v2.py; do
+for f in gen_faces_sets.py prompt_bank.py facex_batch.py swap_sets.py swap_crops.py tolerant_v2.py long_video.py; do
   ln -s "$A/pipeline/$f" "$R/anon2v3/$f"
 done
 ln -s "$A/pipeline/dvx_tolerant.py" "$R/dvx/tolerant.py"
@@ -210,7 +210,7 @@ else
   echo "Quality: Full quality"
 fi
 
-STEP_ENV=(env -u PYTHONPATH "${LDENV[@]}" "HOME=$H" "R=$R" CLIPS=clips WORK=work PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1)
+STEP_ENV=(env -u PYTHONPATH "${LDENV[@]}" "HOME=$H" "R=$R" CLIPS=clips WORK=work PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 ANONNET2_CHECK="$RUN/check.json")
 cd "$R/anon2v3" || die "no work folder"     # lists are passed with full paths: swap_sets.py changes folder
 
 # ---------- 1. new faces (cluster: run_sets.sh faces) ----------
@@ -248,7 +248,10 @@ while read -r c; do
   [ -f "$v" ] || continue
   dst=$OUT/${c}_anonymized.mp4
   if [ $KEEP_AUDIO = 1 ]; then
-    "$FF" -nostdin -v error -y -i "$v" -i "$R/clips/$c.mp4" -map 0:v:0 -map '1:a:0?' -c:v copy -c:a aac -shortest "$dst" \
+    audio_opts=()
+    # Keep every generated frame even when the audio ends early.
+    if [ -f "$R/anon2v3/work/out/$c/long_video" ]; then audio_opts=(-af apad); fi
+    "$FF" -nostdin -v error -y -i "$v" -i "$R/clips/$c.mp4" -map 0:v:0 -map '1:a:0?' -c:v copy -c:a aac "${audio_opts[@]}" -shortest "$dst" \
       || { say "$c: could not copy the sound, saved without it"; cp "$v" "$dst"; }
   else
     cp "$v" "$dst"

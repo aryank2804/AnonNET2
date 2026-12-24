@@ -45,7 +45,17 @@ We introduced [VEIL-Bench](https://github.com/anilegin/VEIL-Bench) in the AnonNE
 - Docker with the NVIDIA Container Toolkit, or Apptainer with NVIDIA GPU support.
 - A Hugging Face read token and accepted licences for [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) and [FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev).
 
-Each clip must show **one person** and contain **at most 81 frames**. AnonNET2 refuses clips with multiple faces in any frame.
+Each clip must show **one person**. AnonNET2 checks the entire video and refuses clips with multiple faces in any frame.
+
+### Long videos
+
+The same command handles all lengths. AnonNET2 counts decoded frames at the source frame rate. Up to 81 frames use the original single generation. From 82 frames onward, DreamID-V processes overlapping windows sequentially.
+
+AnonNET2 selects one synthetic face per video and uses the same `NAME_newface.png` reference, seed and crop for every window. The swap process loads DreamID-V once and reuses it across windows and clips. Each window still requires a generation pass, and model offloading can move weights between CPU and GPU. A crop retry starts a separate process that reloads DreamID-V and uses the same reference image.
+
+Each generation uses at most 81 frames and advances by 73. For example, a 155-frame video uses frames 1–81, 74–154 and 147–155. The first eight source frames in each later window provide context. AnonNET2 discards their generated copies and appends the remaining frames without blending. When necessary, it repeats the last input frame to reach a length of `4n + 1` and removes the padding from the output. Inspect boundaries for possible changes in appearance.
+
+This independent implementation follows the overlap procedure in [Goldlionren's Apache-2.0 DreamID-V sampler](https://github.com/Goldlionren/ComfyUI_JR_DreamID-V/blob/main/nodes.py), a fork of HM-RunningHub's work. It includes no ComfyUI code or dependencies. [DreamID-V issue 18](https://github.com/bytedance/DreamID-V/issues/18) discusses identity drift and weighting shared frames. Here the earlier window supplies all shared output frames.
 
 ## Storage requirements
 
@@ -161,7 +171,9 @@ SIF="$ROOT/images/anonnet2-local.sif"
 apptainer build "$SIF" "docker-archive://$ROOT/images/anonnet2.tar"
 ```
 
-Repository maintainers can also run [AnonNET2 Docker Image](https://github.com/aryank2804/AnonNET2/actions/workflows/publish-docker.yml) manually in GitHub Actions to build and publish `latest` and a commit-specific tag.
+To publish changes, open [AnonNET2 Docker Image](https://github.com/aryank2804/AnonNET2/actions/workflows/publish-docker.yml) in GitHub Actions, select **Run workflow**, choose `main` and start a new run. The workflow runs only on manual dispatch. Re-running an older job builds its original commit.
+
+After publication, pull the new image using the commit-specific tag. For Leonardo, rebuild the SIF from that image and use the new SIF in your job. You can reuse the existing weights.
 
 ## Citation
 
