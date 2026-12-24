@@ -40,4 +40,4 @@ jobs:
             --tag ghcr.io/aryank2804/anonnet2:latest \
             --tag ghcr.io/aryank2804/anonnet2:sha-${{ github.sha }} \
             --push \
-            ./docker_inference
+            .

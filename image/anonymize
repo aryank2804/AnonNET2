@@ -1,0 +1,259 @@
+#!/usr/bin/env bash
+# AnonNET2 in one command (the image's entrypoint). Commands:
+#   login      store your Hugging Face login in the weights folder (once)
+#   fetch      download the models into the weights folder (once, about 50 GB)
+#   run  ...   anonymize videos
+#   selftest   run the whole pipeline on DreamID-V's own sample video
+#   versions   what is inside this image
+# The steps are the cluster's scripts, unchanged (pipeline/ in the build folder). This file only sets up the
+# folders they expect, checks the input rules, and collects the results.
+set -uo pipefail
+A=/opt/anonnet2
+FLUX=/opt/envs/flux/bin/python
+SWAP=/opt/envs/swap/bin/python
+MAX_FRAMES=81
+NEED_MB=30720            # what run_sets.sh asks for; below it gen_faces_sets.py switches FLUX to 4-bit by itself
+
+say() { echo "[anonymize] $*"; }
+die() { echo "[anonymize] ERROR: $*" >&2; exit 1; }
+
+usage() {
+cat <<'EOF'
+anonymize run [options] VIDEO_OR_FOLDER ...
+  Every input must be at most 81 frames long and show one person: a video with two faces in any frame is refused.
+  Inputs are paths inside the container (mount your videos, e.g. at /in). Results go to /out.
+  options:
+    --out DIR          where results go (default /out)
+    --verbose          show full diagnostics on the terminal
+    --keep-audio       copy the input's sound into the result (default: no sound, a voice identifies people too)
+    --max-gap N        frames in a row the face tracker may lose and have filled in (default 8, as in the paper)
+    --allow-4bit       run even with less than 30 GB free GPU memory; FLUX then runs in 4-bit and the new faces
+                       will not match what the full model makes
+    --no-crop-retry    do not retry small faces with a crop around the face
+    --keep-work        keep the work folder (it holds face crops and an ArcFace embedding of the input person)
+anonymize login | fetch | selftest | versions
+EOF
+}
+
+# ---------- a private home for the steps: ~/.cache/huggingface and ~/.insightface point into /weights ----------
+make_home() {   # $1 = folder to create
+  mkdir -p "$1/.cache"
+  [ -d /weights ] || die "no weights folder: mount one at /weights (docker -v DIR:/weights, apptainer -B DIR:/weights)"
+  mkdir -p /weights/huggingface /weights/insightface 2>/dev/null
+  ln -sfn /weights/huggingface "$1/.cache/huggingface"
+  ln -sfn /weights/insightface "$1/.insightface"
+}
+FLUX_LIBS=$(cat $A/flux_ldpath)       # CUDA 12 libraries of the flux env, for onnxruntime-gpu without torch loaded
+
+cmd=${1:-help}; [ $# -gt 0 ] && shift
+
+case $cmd in
+help|-h|--help) usage; exit 0 ;;
+
+versions) cat $A/BUILD_INFO; exit 0 ;;
+
+login)
+  T=$(mktemp -d); make_home "$T"
+  say "Paste a Hugging Face token (read access is enough). It is saved in your weights folder: huggingface/token."
+  say "Keep that folder to yourself; do not paste the token anywhere else."
+  HOME=$T /opt/envs/flux/bin/hf auth login; rc=$?; rm -rf "$T"; exit $rc ;;
+
+fetch)
+  T=$(mktemp -d); make_home "$T"
+  HOME=$T PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 LD_LIBRARY_PATH=$FLUX_LIBS $FLUX $A/image/fetch_weights.py; rc=$?
+  rm -rf "$T"; exit $rc ;;
+
+selftest)
+  mkdir -p /out/selftest
+  exec "$0" run --out /out/selftest "$@" $A/DreamID-V/assets/test_case/ref_video/a_girl.mp4 ;;
+
+run) ;;
+*) usage; exit 1 ;;
+esac
+
+# ================================================= run =================================================
+OUT=/out KEEP_AUDIO=0 MAX_GAP=8 ALLOW4=0 CROP=1 KEEP_WORK=0 VERBOSE=0 INPUTS=()
+START=$SECONDS
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+while [ $# -gt 0 ]; do
+  case $1 in
+    --out) OUT=$2; shift 2 ;;
+    --verbose) VERBOSE=1; shift ;;
+    --keep-audio) KEEP_AUDIO=1; shift ;;
+    --max-gap) MAX_GAP=$2; shift 2 ;;
+    --allow-4bit) ALLOW4=1; shift ;;
+    --no-crop-retry) CROP=0; shift ;;
+    --keep-work) KEEP_WORK=1; shift ;;
+    -*) die "unknown option $1 (see: anonymize help)" ;;
+    *) INPUTS+=("$1"); shift ;;
+  esac
+done
+[ ${#INPUTS[@]} -gt 0 ] || { usage; exit 1; }
+[[ $MAX_GAP =~ ^[0-9]+$ ]] || die "--max-gap needs a number"
+mkdir -p "$OUT" && [ -w "$OUT" ] || die "cannot write to $OUT: mount a folder there (docker -v DIR:/out)"
+OUT=$(readlink -f "$OUT") || die "invalid output directory"
+LOG=$(mktemp "$OUT/anonymize_$(date +%Y%m%d_%H%M%S)_XXXXXX.log") || die "cannot create diagnostic log"
+exec > >(tee -a "$LOG") 2>&1
+diagnostics() {
+  if [ "$VERBOSE" = 1 ]; then "$@"; return $?; fi
+  "$@" 2>&1 | tee -a "$LOG" | "$FLUX" -u "$A/image/runtime.py" display
+  return "${PIPESTATUS[0]}"
+}
+duration() { printf '%dm %02ds' "$(($1 / 60))" "$(($1 % 60))"; }
+stage() {
+  if [ -n "${STAGE_START:-}" ]; then echo "  Duration: $(duration "$((SECONDS-STAGE_START))")"; fi
+  STAGE_START=$SECONDS
+  echo "$1"
+}
+echo "AnonNET2"
+printf 'Input: %s\n' "${INPUTS[@]}"
+echo "Mode: Offline"
+echo "Log: $LOG"
+stage "[1/5] Checking model weights"
+RUN=$(mktemp -d /tmp/anonnet2_run.XXXXXX)
+cleanup() {
+  if [ $KEEP_WORK = 1 ]; then say "work folder kept: $RUN (holds crops and an embedding of the input faces)"
+  else rm -rf "$RUN"; fi
+}
+trap cleanup EXIT
+H=$RUN/home; make_home "$H"
+R=$RUN/R
+
+# ---------- GPU driver under Apptainer ----------
+# Docker (--gpus) puts the NVIDIA driver where every program finds it. Apptainer (--nv) instead adds the folder
+# /.singularity.d/libs to LD_LIBRARY_PATH, and that folder also holds the host's OpenGL libraries, which need a newer
+# glibc than the image has (OpenCV then cannot load). So the steps get a folder with only NVIDIA's own libraries.
+DRV=""
+if [ -d /.singularity.d/libs ]; then
+  DRV=$RUN/driver; mkdir -p "$DRV"
+  for f in /.singularity.d/libs/libcuda.so* /.singularity.d/libs/libnvidia-*.so*; do [ -e "$f" ] && ln -s "$f" "$DRV/"; done
+fi
+if [ -n "$DRV" ]; then LDENV=("LD_LIBRARY_PATH=$DRV"); else LDENV=(-u LD_LIBRARY_PATH); fi
+echo "image: $(head -1 $A/BUILD_INFO)" >> "$LOG"
+
+# ---------- the folder layout the cluster scripts expect ($R/anon2v3, $R/dvx, $R/models) ----------
+mkdir -p "$R/anon2v3" "$R/dvx/weights" "$R/models" "$R/clips"
+for f in gen_faces_sets.py prompt_bank.py facex_batch.py swap_sets.py swap_crops.py tolerant_v2.py; do
+  ln -s "$A/pipeline/$f" "$R/anon2v3/$f"
+done
+ln -s "$A/pipeline/dvx_tolerant.py" "$R/dvx/tolerant.py"
+cp -R "$A/DreamID-V" "$R/dvx/DreamID-V"          # a writable copy (the image may be read-only under apptainer)
+preflight() {
+  if [ "$VERBOSE" = 1 ]; then
+    HOME=$H "$FLUX" "$A/image/runtime.py" paths
+  else
+    HOME=$H "$FLUX" "$A/image/runtime.py" paths 2>>"$LOG"
+  fi
+}
+PATHS=$(preflight) || die "Missing or invalid weights. Run 'anonymize fetch'."
+read -r WAN DVCKPT FXCKPT <<< "$PATHS"
+ln -s "$WAN" "$R/models/wan2.1-1.3B"
+ln -s "$DVCKPT" "$R/dvx/weights/dreamidv.pth"
+
+# ---------- inputs -> clip ids (the id decides the prompt and seeds, as on the cluster: same name, same face) ----------
+declare -A SEEN
+ITEMS=()
+add_input() {
+  local p id n k
+  p=$(readlink -f "$1")
+  id=$(basename "$p"); id=${id%.*}; id=$(printf '%s' "$id" | tr -c 'A-Za-z0-9._-' '_')
+  n=$id; k=2; while [ -n "${SEEN[$n]:-}" ]; do n=${id}_$k; k=$((k+1)); done
+  SEEN[$n]=1
+  ln -s "$p" "$R/clips/$n.mp4"                 # OpenCV reads by content, so .mov/.mkv/.webm work under this name
+  ITEMS+=("$n=$p")
+}
+for i in "${INPUTS[@]}"; do
+  if [ -d "$i" ]; then
+    found=0
+    while IFS= read -r -d '' f; do add_input "$f"; found=1; done < <(find "$i" -maxdepth 1 -type f \
+      \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.mkv' -o -iname '*.avi' -o -iname '*.webm' -o -iname '*.m4v' \) -print0 | sort -z)
+    [ $found = 1 ] || say "no videos in folder $i"
+  elif [ -f "$i" ]; then add_input "$i"
+  else die "not found: $i (paths are inside the container: did you mount the folder?)"; fi
+done
+[ ${#ITEMS[@]} -gt 0 ] || die "no input videos"
+
+# ---------- 0. input rules ----------
+stage "[2/5] Checking ${#ITEMS[@]} video(s) and detecting faces"
+diagnostics env HOME=$H LD_LIBRARY_PATH=$FLUX_LIBS${DRV:+:$DRV} PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 \
+  $FLUX $A/image/check_input.py "$RUN/check.json" $MAX_FRAMES "$OUT" "${ITEMS[@]}" || die "input check crashed"
+$FLUX -c "import json,sys; [print(k) for k,v in json.load(open(sys.argv[1])).items() if v['ok']]" \
+  "$RUN/check.json" > "$R/anon2v3/list.txt"
+SETTINGS="{\"max_frames\": $MAX_FRAMES, \"max_gap\": $MAX_GAP, \"keep_audio\": $KEEP_AUDIO, \"crop_retry\": $CROP, \"allow_4bit\": $ALLOW4, \"image\": \"$(head -1 $A/BUILD_INFO)\"}"
+echo "$SETTINGS" > "$RUN/settings.json"
+finish() {
+  HOME=$H $FLUX $A/image/report.py "$R" "$OUT" "$RUN/check.json" "$RUN/settings.json"
+  rc=$?
+  if [ "$rc" = 0 ]; then echo "Anonymization completed successfully."; fi
+  echo "Total runtime: $(duration "$((SECONDS-START))")"
+  echo "Output directory: $OUT"
+  echo "Diagnostic log: $LOG"
+  exit "$rc"
+}
+[ -s "$R/anon2v3/list.txt" ] || { say "nothing to anonymize"; finish; }
+
+# ---------- GPU ----------
+GPU=$(env "${LDENV[@]}" HOME=$H $FLUX -c "
+import torch
+if not torch.cuda.is_available(): print('none'); raise SystemExit
+f, t = torch.cuda.mem_get_info(); c = torch.cuda.get_device_capability()
+print(f // 2**20, t // 2**20, f'{c[0]}.{c[1]}', torch.cuda.get_device_name().replace(' ', '_'))" 2>>"$LOG")
+[ "${GPU:-none}" != none ] || die "no GPU visible: docker needs --gpus all, apptainer needs --nv"
+read -r FREE TOTAL CC NAME <<< "$GPU"
+echo "GPU: ${NAME//_/ }"
+echo "Compute capability $CC, $FREE MB free of $TOTAL MB" >> "$LOG"
+[ "${CC%%.*}" -ge 8 ] || die "this GPU is older than Ampere (compute capability $CC): FLUX needs bfloat16 (A100, A40, A6000, L40, H100 class)"
+if [ "$FREE" -lt $NEED_MB ]; then
+  [ $ALLOW4 = 1 ] || die "need $NEED_MB MB free GPU memory for FLUX at full quality, found $FREE MB. Free the GPU, or add --allow-4bit (faces will differ)."
+  say "WARNING: $FREE MB free: FLUX will run in 4-bit, the new faces will not be the ones the full model makes"
+else
+  echo "Quality: Full quality"
+fi
+
+STEP_ENV=(env -u PYTHONPATH "${LDENV[@]}" "HOME=$H" "R=$R" CLIPS=clips WORK=work PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1)
+cd "$R/anon2v3" || die "no work folder"     # lists are passed with full paths: swap_sets.py changes folder
+
+# ---------- 1. new faces (cluster: run_sets.sh faces) ----------
+stage "[3/5] Extracting attributes and generating synthetic identities"
+diagnostics "${STEP_ENV[@]}" PATH=$A/image/shim:$PATH ANONNET2_DRIVER_LIBS=$DRV FACEX_REPO=$A/facexformer FACEX_CKPT=$FXCKPT \
+  $FLUX gen_faces_sets.py "$R/anon2v3/list.txt" --model krea; S1=$?
+echo $S1 > "$RUN/step1.rc"
+[ $S1 = 0 ] || say "step 1 stopped with an error (see above)"
+[ -f "$H/pilot_faces.jpg" ] && mv "$H/pilot_faces.jpg" "$RUN/faces_sheet.jpg"     # original faces next to new ones
+: > list_swap.txt
+while read -r c; do [ -f "$R/work/faces/$c.png" ] && echo "$c" >> list_swap.txt; done < list.txt
+
+# ---------- 2. swap (cluster: run_sets.sh swap) ----------
+if [ -s list_swap.txt ]; then
+  stage "[4/5] Preparing pose and masks and anonymizing video"
+  diagnostics "${STEP_ENV[@]}" DVX_MAX_GAP=$MAX_GAP $SWAP swap_sets.py "$R/anon2v3/list_swap.txt" --out-name out || say "some swaps were refused (see above)"
+  # ---------- 2b. crop retry for refused clips (cluster: run_crops.sh) ----------
+  : > list_crop.txt
+  while read -r c; do [ -f "out/$c.mp4" ] || echo "$c" >> list_crop.txt; done < list_swap.txt
+  if [ $CROP = 1 ] && [ -s list_crop.txt ]; then
+    say "Retrying with a face crop: $(tr '\n' ' ' < list_crop.txt)"
+    args=(); while read -r c; do args+=("$c=$R/clips/$c.mp4"); done < list_crop.txt
+    diagnostics env HOME=$H LD_LIBRARY_PATH=$FLUX_LIBS${DRV:+:$DRV} PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 $FLUX $A/image/crop_one.py "$R/crops.csv" "${args[@]}"
+    tail -n +2 "$R/crops.csv" | cut -d, -f1 > list_crop2.txt
+    [ -s list_crop2.txt ] && { diagnostics "${STEP_ENV[@]}" DVX_MAX_GAP=$MAX_GAP CROPS_CSV=$R/crops.csv \
+      $SWAP swap_crops.py "$R/anon2v3/list_crop2.txt" --out-name out || say "some crop retries were refused too"; }
+  fi
+fi
+
+# ---------- results ----------
+stage "[5/5] Saving results"
+FF=$($SWAP -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+while read -r c; do
+  v=$R/anon2v3/out/$c.mp4
+  [ -f "$v" ] || continue
+  dst=$OUT/${c}_anonymized.mp4
+  if [ $KEEP_AUDIO = 1 ]; then
+    "$FF" -nostdin -v error -y -i "$v" -i "$R/clips/$c.mp4" -map 0:v:0 -map '1:a:0?' -c:v copy -c:a aac -shortest "$dst" \
+      || { say "$c: could not copy the sound, saved without it"; cp "$v" "$dst"; }
+  else
+    cp "$v" "$dst"
+  fi
+  [ $? = 0 ] && [ -s "$dst" ] && touch "$RUN/$c.video"
+  cp "$R/work/faces/$c.png" "$OUT/${c}_newface.png" && touch "$RUN/$c.face"
+done < list_swap.txt
+finish

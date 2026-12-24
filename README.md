@@ -1,47 +1,75 @@
-# AnonNET2 and VEIL-Bench
+# AnonNET2: video anonymization (Docker)
 
-Code for the paper *AnonNET2: Robust Video Face Anonymization with Standardized Privacy Evaluation*, packaged as two
-Docker images.
+Replaces the face in a video with a synthetic face of the same apparent gender, ethnicity and age group.
+A video must show **one person** and be **at most 81 frames** long; other videos are refused.
 
 **[Project page](https://anilegin.github.io/anonnet2-project-website/)** · **[Paper (PDF)](https://anilegin.github.io/anonnet2-project-website/assets/paper/AnonNET2.pdf)**
 
-| folder | image | what it does |
-|---|---|---|
-| [`docker_inference/`](docker_inference/) | `anonnet2` | anonymizes your videos: replaces the person's face with a synthetic face of the same apparent gender, ethnicity and age group |
-| [`docker_evaluation/`](docker_evaluation/) | `veilbench` | evaluates anonymized videos on the seven VEIL-Bench sets with the measurements of the paper (privacy, motion, quality) |
+## Requirements
 
-Both need Linux, Docker with the NVIDIA Container Toolkit and an NVIDIA GPU (A100, A40 or A6000 class).
-On a cluster without Docker, both run with Apptainer; see the README in each folder.
+- Linux, Docker with the NVIDIA Container Toolkit
+- NVIDIA GPU, Ampere or newer, with at least 30 GB free memory (A100, A40, A6000 class)
+- A Hugging Face account that has accepted the licences of
+  [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) and
+  [FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev), and an access token (read access)
 
-## Anonymize videos
-
-```bash
-cd docker_inference && docker build -t anonnet2 .
-W=/path/to/anonnet2_weights; mkdir -p $W
-docker run --rm -it -v $W:/weights anonnet2 login     # Hugging Face token (FLUX licences accepted)
-docker run --rm     -v $W:/weights anonnet2 fetch     # models, once
-docker run --rm --gpus all -v $W:/weights -v /path/to/videos:/in:ro -v /path/to/results:/out anonnet2 run /in
-```
-
-Details: [`docker_inference/README.md`](docker_inference/README.md).
-
-## Evaluate on VEIL-Bench
+## Build
 
 ```bash
-cd docker_evaluation && docker build -t veilbench .
-W2=/path/to/veilbench_weights; B=/path/to/bench; mkdir -p $W2 $B
-docker run --rm -v $W2:/weights veilbench fetch                                   # models, once
-docker run --rm -v DATA:/data:ro -v $B:/bench veilbench build 256                  # cut the clips from your datasets
-docker run --rm --gpus all -v $W2:/weights -v $B:/bench:ro -v VIDEOS:/videos:ro -v /path/to/results:/out veilbench score 256
+docker build -t anonnet2 .
 ```
 
-The benchmark clips cannot be redistributed: `build` cuts exactly the benchmark clips from your own copies of the
-datasets (VoxCeleb2, MEAD, AVA-ActiveSpeaker, HDTF, Pexels, HDNet TikTok). The two images work together: run
-`anonnet2` on `$B/<set>/clips_81f` and give its output folder to `veilbench score`.
-Details: [`docker_evaluation/README.md`](docker_evaluation/README.md).
+## Download the models (once, about 50 GB)
+
+```bash
+W=/path/to/weights; mkdir -p $W
+docker run --rm -it --user $(id -u):$(id -g) -v $W:/weights anonnet2 login    # paste your Hugging Face token
+docker run --rm     --user $(id -u):$(id -g) -v $W:/weights anonnet2 fetch
+```
+
+The token is saved in your weights folder; keep it private.
+
+## Run
+
+```bash
+docker run --rm --gpus all --user $(id -u):$(id -g) \
+  -v $W:/weights -v /path/to/videos:/in:ro -v /path/to/results:/out \
+  anonnet2 run /in
+```
+
+`run /in` processes every video in the folder; `run /in/a.mp4 /in/b.mov` processes only those.
+To check your setup first, run `anonnet2 selftest` with the same `/weights` and `/out` folders.
+
+For each input `NAME` you get, in `/out`:
+
+| file | content |
+|---|---|
+| `NAME_anonymized.mp4` | the anonymized video (no sound) |
+| `NAME_newface.png` | the synthetic face used |
+| `NAME_report.json` | input check, prompt, seed, identity score; or why the video was refused |
+
+Inference runs offline using the revisions in `/weights/manifest.json`. Each run writes a diagnostic
+log in the output directory. The NumPy 1.26.4 / SciPy compatibility warning is retained there.
+
+Options for `run`:
+
+| option | effect |
+|---|---|
+| `--verbose` | show detailed diagnostics on the terminal |
+| `--keep-audio` | keep the original sound |
+| `--max-gap N` | frames in a row the face may be lost and filled in (default 8) |
+| `--no-crop-retry` | do not retry small faces on a crop around the face |
+| `--allow-4bit` | run with less than 30 GB free GPU memory (FLUX in 4-bit; faces will differ) |
+
+The synthetic face depends on the file name: the same name always gives the same face.
+
+## Without Docker (Apptainer)
+
+```bash
+docker save anonnet2 -o anonnet2.tar && apptainer build anonnet2.sif docker-archive://anonnet2.tar
+apptainer run --nv -B $W:/weights -B /path/to/videos:/in -B /path/to/results:/out anonnet2.sif run /in
+```
 
 ## Licences
 
-The models are downloaded from their authors and keep their licences: FLUX.1-dev and FLUX.1-Krea-dev are under the
-FLUX.1 [dev] non-commercial licence, and the InsightFace models are for non-commercial research only. The datasets keep
-their own licences.
+FLUX.1-dev and FLUX.1-Krea-dev: FLUX.1 [dev] non-commercial licence. InsightFace models: non-commercial research only.
