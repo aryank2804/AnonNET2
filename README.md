@@ -1,75 +1,179 @@
-# AnonNET2: video anonymization (Docker)
+<h1 align="center">AnonNET2: Robust Video Face Anonymization with Standardized Privacy Evaluation</h1>
 
-Replaces the face in a video with a synthetic face of the same apparent gender, ethnicity and age group.
-A video must show **one person** and be **at most 81 frames** long; other videos are refused.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License"></a>
+  <a href="https://anilegin.github.io/anonnet2-project-website/assets/paper/AnonNET2.pdf"><img src="https://img.shields.io/badge/Paper-AnonNET2-red" alt="Paper"></a>
+  <a href="https://anilegin.github.io/anonnet2-project-website/"><img src="https://img.shields.io/badge/Project-AnonNET2-green" alt="Project page"></a>
+  <a href="https://github.com/aryank2804/AnonNET2/pkgs/container/anonnet2"><img src="https://img.shields.io/badge/GHCR-anonnet2-blue" alt="Container image"></a>
+  <a href="https://github.com/aryank2804/AnonNET2"><img src="https://img.shields.io/github/stars/aryank2804/AnonNET2" alt="GitHub stars"></a>
+</p>
 
-**[Project page](https://anilegin.github.io/anonnet2-project-website/)** · **[Paper (PDF)](https://anilegin.github.io/anonnet2-project-website/assets/paper/AnonNET2.pdf)**
+<p align="center">
+  Aryan Khurana<sup>1,3</sup>,
+  <a href="https://anilegin.com">Anil Egin</a><sup>2</sup>,
+  <a href="https://www.michalbalazia.com/">Michal Balazia</a><sup>1</sup>,
+  Vinay Chamola<sup>3</sup>,
+  <a href="https://www-sop.inria.fr/members/Antitza.Dantcheva/">Antitza Dantcheva</a><sup>1</sup>
+  <br>
+  <sup>1</sup> Inria, Université Côte d’Azur · <sup>2</sup> Sapienza University of Rome · <sup>3</sup> BITS Pilani
+</p>
+
+<p align="center">
+  <img src="./assets/inria-logo.png" alt="Inria" height="50">
+  <img src="./assets/sapienza-transparent.png" alt="Sapienza University of Rome" height="50">
+  <img src="./assets/BITS_Pilani-Logo.svg.webp" alt="Birla Institute of Technology and Science, Pilani" height="50">
+</p>
+
+**AnonNET2** replaces the face of one person in a video with a synthetic identity while preserving facial expression, head motion, pose, and scene context. This repository provides the inference pipeline. See the [project page](https://anilegin.github.io/anonnet2-project-website/) for video examples and evaluation results.
+
+## How it works
+
+- **Face analysis.** InsightFace detects the face and FaceXFormer estimates apparent age, gender, and ethnicity.
+- **Synthetic identity.** FLUX.1 Krea generates a face conditioned on those attributes. An ArcFace similarity check screens candidates against the input identity.
+- **Video anonymization.** DreamID-V uses pose and mask information to transfer the synthetic face into the video. AnonNET2 can fill short tracking gaps and retry difficult clips with a tighter crop.
+
+<p align="center">
+  <img src="./assets/pipeline.png" alt="AnonNET2 pipeline from input video through synthetic identity generation to anonymized video" width="100%">
+</p>
 
 ## Requirements
 
-- Linux, Docker with the NVIDIA Container Toolkit
-- NVIDIA GPU, Ampere or newer, with at least 30 GB free memory (A100, A40, A6000 class)
-- A Hugging Face account that has accepted the licences of
-  [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) and
-  [FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev), and an access token (read access)
+- Linux with an NVIDIA Ampere or newer GPU and at least 30 GB of free GPU memory for full quality.
+- Docker with the NVIDIA Container Toolkit, or Apptainer with NVIDIA GPU support.
+- A Hugging Face read token and accepted licences for [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) and [FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev).
 
-## Build
+Each clip must show **one person** and contain **at most 81 frames**. AnonNET2 refuses clips with multiple faces in any frame.
 
-```bash
-docker build -t anonnet2 .
-```
+## Storage requirements
 
-## Download the models (once, about 50 GB)
+- Docker image (uncompressed) — approximately 17 GB.
+- Singularity or Apptainer image — approximately 8 GiB.
+- Model weights (downloaded separately) — approximately 51 GiB.
 
-```bash
-W=/path/to/weights; mkdir -p $W
-docker run --rm -it --user $(id -u):$(id -g) -v $W:/weights anonnet2 login    # paste your Hugging Face token
-docker run --rm     --user $(id -u):$(id -g) -v $W:/weights anonnet2 fetch
-```
+We recommend **at least 100 GiB of free disk space** to accommodate the image, weights, temporary files, caches, and inference outputs.
 
-The token is saved in your weights folder; keep it private.
+## Prepare your folders
 
-## Run
+The examples use a dedicated directory outside the source checkout. Set `ROOT` to an absolute path on shared storage if you run on a cluster. Use the same variables in each shell or job script. Put clips in `$IN`. If you already ran `fetch`, point `$W` to the existing folder containing `manifest.json`.
 
 ```bash
-docker run --rm --gpus all --user $(id -u):$(id -g) \
-  -v $W:/weights -v /path/to/videos:/in:ro -v /path/to/results:/out \
-  anonnet2 run /in
+ROOT="$HOME/anonnet2-data"
+W="$ROOT/weights"
+IN="$ROOT/videos"
+OUT="$ROOT/results"
+mkdir -p "$W" "$IN" "$OUT" "$ROOT/images"
+IMAGE=ghcr.io/aryank2804/anonnet2:latest
 ```
 
-`run /in` processes every video in the folder; `run /in/a.mp4 /in/b.mov` processes only those.
-To check your setup first, run `anonnet2 selftest` with the same `/weights` and `/out` folders.
+For a reproducible run, replace `latest` with the `sha-<full-commit-hash>` tag from a successful [GitHub Actions build](https://github.com/aryank2804/AnonNET2/actions/workflows/publish-docker.yml).
 
-For each input `NAME` you get, in `/out`:
+## Run with Docker
 
-| file | content |
+Pull the published image from GitHub Packages.
+
+```bash
+docker pull "$IMAGE"
+```
+
+**One-time setup.** On a machine with internet access, paste your token when prompted and download the models. Skip this step if you already have the weights.
+
+```bash
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$W:/weights" "$IMAGE" login
+docker run --rm --user "$(id -u):$(id -g)" -v "$W:/weights" "$IMAGE" fetch
+```
+
+**Offline inference.** Process all supported videos in the input folder.
+
+```bash
+docker run --rm --gpus all --user "$(id -u):$(id -g)" \
+  -v "$W:/weights" -v "$IN:/in:ro" -v "$OUT:/out" \
+  "$IMAGE" run /in
+```
+
+## Run with Apptainer
+
+Pull the same image directly from GitHub Packages on a host with internet access.
+
+```bash
+SIF="$ROOT/images/anonnet2.sif"
+apptainer pull "$SIF" "docker://$IMAGE"
+```
+
+**One-time setup.** If needed, download the weights using the same folder layout as Docker.
+
+```bash
+apptainer run -B "$W:/weights" "$SIF" login
+apptainer run -B "$W:/weights" "$SIF" fetch
+```
+
+**Offline inference.** On a GPU compute node, use paths accessible from that node. If you prepared the image and weights elsewhere, copy the SIF and the entire weights directory, preserving symlinks.
+
+```bash
+apptainer run --nv -B "$W:/weights" -B "$IN:/in:ro" -B "$OUT:/out" \
+  "$SIF" run /in
+```
+
+Both runtimes store the Hugging Face token in the weights folder. Keep that folder private. Inference uses the cached revisions in `manifest.json`.
+
+## Video anonymization options
+
+Replace `run /in` with `run /in/a.mp4 /in/b.mov` to select individual clips. Use `selftest` instead of `run /in` to process the bundled sample. The clip name determines the prompt and seeds.
+
+| Option | Effect |
 |---|---|
-| `NAME_anonymized.mp4` | the anonymized video (no sound) |
-| `NAME_newface.png` | the synthetic face used |
-| `NAME_report.json` | input check, prompt, seed, identity score; or why the video was refused |
+| `--verbose` | Show detailed diagnostics on the terminal |
+| `--keep-audio` | Keep the original audio, which may identify the speaker |
+| `--max-gap N` | Fill up to N consecutive frames with missing face tracking (default 8) |
+| `--no-crop-retry` | Skip the retry with a tighter face crop |
+| `--allow-4bit` | Allow 4-bit FLUX below 30 GB free GPU memory. Generated faces may differ |
+| `--out DIR` | Write to a different mounted directory inside the container (default `/out`) |
+| `--keep-work` | Retain temporary files, including face crops and the input face embedding |
 
-Inference runs offline using the revisions in `/weights/manifest.json`. Each run writes a diagnostic
-log in the output directory. The NumPy 1.26.4 / SciPy compatibility warning is retained there.
+## Results
 
-Options for `run`:
+The terminal reports each clip’s status, saved paths, elapsed time, and DreamID-V peak GPU allocation when measured.
 
-| option | effect |
+| File in `$OUT` | Contents |
 |---|---|
-| `--verbose` | show detailed diagnostics on the terminal |
-| `--keep-audio` | keep the original sound |
-| `--max-gap N` | frames in a row the face may be lost and filled in (default 8) |
-| `--no-crop-retry` | do not retry small faces on a crop around the face |
-| `--allow-4bit` | run with less than 30 GB free GPU memory (FLUX in 4-bit; faces will differ) |
+| `NAME_anonymized.mp4` | Anonymized video, silent by default |
+| `NAME_newface.png` | Synthetic identity used in the video |
+| `NAME_report.json` | Input checks, generation details and similarity score, or the reason for refusal or failure |
+| `anonymize_*.log` | Per-run diagnostics, including the NumPy 1.26.4 / SciPy compatibility warning |
 
-The synthetic face depends on the file name: the same name always gives the same face.
+## Build from source
 
-## Without Docker (Apptainer)
+Build from the repository root on a Docker host. The image contains the dependencies and pipeline. Model weights stay in `$W`.
 
 ```bash
-docker save anonnet2 -o anonnet2.tar && apptainer build anonnet2.sif docker-archive://anonnet2.tar
-apptainer run --nv -B $W:/weights -B /path/to/videos:/in -B /path/to/results:/out anonnet2.sif run /in
+git clone https://github.com/aryank2804/AnonNET2.git "$ROOT/source"
+docker build -t anonnet2:local "$ROOT/source"
+IMAGE=anonnet2:local
 ```
 
-## Licences
+Use the Docker commands above starting with setup or inference. To convert this local build to a SIF, transfer the archive to a machine with Apptainer if needed.
 
-FLUX.1-dev and FLUX.1-Krea-dev: FLUX.1 [dev] non-commercial licence. InsightFace models: non-commercial research only.
+```bash
+docker save "$IMAGE" -o "$ROOT/images/anonnet2.tar"
+SIF="$ROOT/images/anonnet2-local.sif"
+apptainer build "$SIF" "docker-archive://$ROOT/images/anonnet2.tar"
+```
+
+Repository maintainers can also run [AnonNET2 Docker Image](https://github.com/aryank2804/AnonNET2/actions/workflows/publish-docker.yml) manually in GitHub Actions to build and publish `latest` and a commit-specific tag.
+
+## Citation
+
+```bibtex
+@article{khurana2026anonnet2,
+  title  = {AnonNET2: Robust Video Face Anonymization with Standardized Privacy Evaluation},
+  author = {Khurana, Aryan and Egin, Anil and Balazia, Michal and Chamola, Vinay and Dantcheva, Antitza},
+  year   = {2026}
+}
+```
+
+## Contact
+
+For questions or feedback, contact [Anil Egin](mailto:anilegin@gmail.com).
+
+## License
+
+The repository code is released under the [MIT License](LICENSE). FLUX.1-dev and FLUX.1-Krea-dev have separate non-commercial licences. InsightFace models are for non-commercial research only.
