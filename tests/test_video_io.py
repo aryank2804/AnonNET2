@@ -66,7 +66,11 @@ class VideoTests(unittest.TestCase):
                    ANONNET2_CHECK=str(self.check))
         calls = []
 
+        fail_middle = False
+
         def pose(path, ref):
+            if fail_middle and Path(path).parent.parts[-2:] == ("00000073", "initial"):
+                raise AssertionError("face lost for 46 frames (19-64), more than 8: not swapped safely")
             for name in ("pose", "mask"):
                 target = Path(path).parent / f"temp_generated/input_{name}.mp4"
                 target.write_bytes(Path(path).read_bytes())
@@ -126,7 +130,40 @@ class VideoTests(unittest.TestCase):
             self.assertFalse(cap.read()[0])
             cap.release()
 
+        self.make_video(155)
+        self.check.write_text(json.dumps({"test": {"ok": True, "frames": 155}}))
+        calls.clear()
+        fail_middle = True
+        work = self.root / "anon2v3/work/retry/test/windows"
+        for script, status in [("swap_sets", 1), ("swap_crops", 0)]:
+            args = [script, "test", "--out-name", "retry"]
+            with patch.dict(os.environ, env), patch.dict(sys.modules, modules), \
+                    patch.object(sys, "argv", args), patch.object(sys, "path", [str(ROOT / "pipeline"), *sys.path]), \
+                    patch("traceback.print_exc"):
+                with self.assertRaises(SystemExit) as exit_code:
+                    runpy.run_path(str(ROOT / f"pipeline/{script}.py"))
+                self.assertEqual(exit_code.exception.code, status)
+            if status:
+                self.assertFalse((self.root / "anon2v3/retry/test.mp4").exists())
+                self.assertTrue((work / "00000000/result_hr.mp4").exists())
+                (work / "00000073/retry_crop.txt").write_text("0.25,0,0.75,1")
+        self.assertEqual(list(map(len, calls)), [81, 9, 81])
+        self.assertEqual((work / "00000073/crop.txt").read_text(), "0.25,0,0.75,1")
+        for start in (0, 73, 146):
+            self.assertTrue((work / f"{start:08d}/result_hr.mp4").exists())
+        self.assertTrue((work / "00000073/initial/input.mp4").exists())
+        self.assertTrue((work / "00000073/retry/input.mp4").exists())
+        cap = cv2.VideoCapture(str(self.root / "anon2v3/retry/test.mp4"))
+        for i in range(155):
+            ok, frame = cap.read()
+            self.assertTrue(ok)
+            self.assertAlmostEqual(frame[32, 48].mean(), 50 if i < 81 else 150 if i < 154 else 100, delta=5)
+        self.assertFalse(cap.grab())
+        cap.release()
+
         # A truncated second decode must not publish a partial clip as a success.
+        fail_middle = False
+        self.make_video(83)
         self.check.write_text(json.dumps({"test": {"ok": True, "frames": 84}}))
         calls.clear()
         args = ["swap_sets", "test", "--out-name", "incomplete"]

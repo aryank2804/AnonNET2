@@ -51,7 +51,11 @@ Each clip must show **one person**. AnonNET2 checks the entire video and refuses
 
 The same command handles all lengths. AnonNET2 counts decoded frames at the source frame rate. Up to 81 frames use the original single generation. From 82 frames onward, DreamID-V processes overlapping windows sequentially.
 
-AnonNET2 selects one synthetic face per video and uses the same `NAME_newface.png` reference, seed and crop for every window. The swap process loads DreamID-V once and reuses it across windows and clips. Each window still requires a generation pass, and model offloading can move weights between CPU and GPU. A crop retry starts a separate process that reloads DreamID-V and uses the same reference image.
+AnonNET2 selects one synthetic face per video and uses the same `NAME_newface.png` reference and seed for every window. The swap process loads DreamID-V once and reuses it across windows and clips. Each window requires a generation pass, and model offloading can move weights between CPU and GPU.
+
+If tracking fails, the crop retry reuses completed windows and runs DreamID-V only for missing windows. It uses a crop based on the affected window when at least five face detections are available, otherwise it uses the clip-wide crop. The default limit of eight consecutive missing frames still applies. If a window fails again, AnonNET2 refuses the clip.
+
+Use `--keep-work` to retain the work directory printed at exit. Under `R/anon2v3/work/out/NAME/windows/`, each directory is named after its zero-based starting frame. It contains the generated `result_hr.mp4`, crop coordinates in `crop.txt`, and separate `initial/` and `retry/` folders for inputs, poses and masks. Final assembly reads these saved results in order. The work directory also contains sensitive face data.
 
 Each generation uses at most 81 frames and advances by 73. For example, a 155-frame video uses frames 1–81, 74–154 and 147–155. The first eight source frames in each later window provide context. AnonNET2 discards their generated copies and appends the remaining frames without blending. When necessary, it repeats the last input frame to reach a length of `4n + 1` and removes the padding from the output. Inspect boundaries for possible changes in appearance.
 

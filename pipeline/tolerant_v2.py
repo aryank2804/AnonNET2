@@ -57,7 +57,7 @@ def detect(frame, normal, low):
             return unborder(r, w, h, px, py), "border"
     return None, "missed"
 
-def get_video_npy(video_path, extractor=None, low=None):
+def get_video_npy(video_path, extractor=None, low=None, real_count=None):
     import cv2, imageio
     sys.path.append(str(R / "dvx"))
     from tolerant import fill_gaps
@@ -73,10 +73,23 @@ def get_video_npy(video_path, extractor=None, low=None):
             r["width"], r["height"] = f.shape[1], f.shape[0]
         res.append(r)
         how.append(stage)
-    res, gaps = fill_gaps(res)
+    if real_count is not None:
+        # Repeated padding frames cannot extend a real tracking gap.
+        padding = len(res) - real_count
+        if padding < 0:
+            raise RuntimeError("window input has fewer frames than expected")
+        res, gaps = fill_gaps(res[:real_count])
+        res.extend([res[-1]] * padding)
+        how = how[:real_count]
+    else:
+        res, gaps = fill_gaps(res)
     counts = {k: how.count(k) for k in ("low", "border", "missed") if k in how}
     if counts:
         print(f"face rescued/filled frames: {counts} gaps: {gaps}", flush=True)
         with open(R / "anon2v3/rescue.log", "a") as fh:
-            fh.write(f"{Path(video_path).parent.name}\t{counts}\t{gaps}\n")
+            directory = Path(video_path).parent
+            clip = directory.parents[2].name if real_count is not None else directory.name
+            if real_count is not None:
+                gaps = [(int(directory.parent.name) + start, length) for start, length in gaps]
+            fh.write(f"{clip}\t{counts}\t{gaps}\n")
     return res

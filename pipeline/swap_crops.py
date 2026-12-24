@@ -85,7 +85,7 @@ for k, clip in enumerate(clips, 1):
         _c = _cr.get(clip, a.crop)
         expected = lengths.get(clip)
         if is_long(src_path, expected):
-            model = swap_long(model, R, clip, src_path, face, final, _c, a, write, read, expected)
+            model = swap_long(model, R, clip, src_path, face, final, _c, a, write, read, expected, retry=True)
             continue
         src = read(src_path)
         fps = cv2.VideoCapture(str(src_path)).get(cv2.CAP_PROP_FPS) or 25
