@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Aryan Khurana<sup>1,3</sup>,
+  <a href="https://aryank2804.github.io">Aryan Khurana<sup>1,3</sup>,
   <a href="https://anilegin.com">Anil Egin</a><sup>2</sup>,
   <a href="https://www.michalbalazia.com/">Michal Balazia</a><sup>1</sup>,
   Vinay Chamola<sup>3</sup>,
@@ -191,7 +191,7 @@ After publication, pull the new image using the commit-specific tag. For Leonard
 
 ## Contact
 
-For questions or feedback, contact [Anil Egin](mailto:anilegin@gmail.com).
+For questions or feedback, contact [Aryan Khurana](mailto:aryan28khurana04@gmail.com).
 
 ## License
 
